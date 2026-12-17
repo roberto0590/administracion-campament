@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego de Parejas · Campamento 2026</title>
+  <style>
+    :root {
+      --navy:#0f2557; --blue:#1d4ed8; --blue-light:#eff6ff; --blue-mid:#bfdbfe;
+      --gold:#d97706; --gold-light:#fffbeb; --bg:#f1f5f9; --surface:#ffffff;
+      --border:#e2e8f0; --border-dark:#cbd5e1; --muted:#64748b; --text:#0f172a;
+      --ok:#16a34a; --ok-bg:#f0fdf4; --err:#dc2626; --err-bg:#fef2f2;
+      --radius:10px; --radius-lg:16px;
+      --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+      --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+      --shadow-lg:0 10px 15px rgba(0,0,0,.1),0 4px 6px rgba(0,0,0,.05);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+
+    /* ── Topbar ── */
+    .topbar{display:flex;align-items:center;gap:12px;padding:0 24px;height:56px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.25);flex-shrink:0}
+    .topbar-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:.3px}
+    .topbar-brand svg{opacity:.9}
+    .topbar-divider{width:1px;height:28px;background:rgba(255,255,255,.2);margin:0 4px}
+    .topbar-tag{font-size:12px;color:rgba(255,255,255,.7);font-weight:500}
+    .topbar-spacer{flex:1}
+    @media(max-width:540px){.topbar{padding:0 12px;gap:8px}.topbar-brand{font-size:13px}.topbar-divider,.topbar-tag{display:none}}
+
+    /* ── Buttons ── */
+    .btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:var(--radius);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;text-decoration:none;font-family:inherit}
+    .btn svg{flex-shrink:0}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:#1e40af}
+    .btn-secondary{background:#fff;color:var(--navy);border:1.5px solid var(--border-dark)}
+    .btn-secondary:hover{background:#f8fafc;border-color:var(--blue)}
+    .btn-ghost-white{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+    .btn-ghost-white:hover{background:rgba(255,255,255,.2)}
+    .btn-danger{background:#fff;color:var(--err);border:1.5px solid #fca5a5}
+    .btn-danger:hover{background:var(--err-bg)}
+    .btn-success{background:var(--ok);color:#fff}
+    .btn-success:hover{background:#15803d}
+    .btn-gold{background:var(--gold);color:#fff}
+    .btn-gold:hover{background:#b45309}
+    .btn-sm{padding:5px 10px;font-size:12px;gap:4px}
+    .btn-lg{padding:12px 24px;font-size:15px;gap:8px}
+    .btn-block{width:100%;justify-content:center}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+
+    /* ── Layout ── */
+    .page-body{flex:1;padding:24px 20px;max-width:1200px;margin:0 auto;width:100%}
+    @media(max-width:640px){.page-body{padding:12px}}
+
+    /* ── Cards ── */
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+    .card-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);background:#fafafa;flex-wrap:wrap;gap:8px}
+    .card-title{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+    .card-title svg{color:var(--blue)}
+    .card-body{padding:20px}
+    @media(max-width:480px){.card-body{padding:14px 12px}}
+
+    /* ── Forms ── */
+    .form-group{margin-bottom:12px}
+    .form-label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:5px;letter-spacing:.2px}
+    .form-control{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font:inherit;font-size:13px;color:var(--text);background:#fff;transition:border .15s}
+    .form-control:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.1)}
+
+    /* ── Badges ── */
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.2px}
+    .badge-blue{background:#dbeafe;color:#1e40af}
+    .badge-ok{background:#dcfce7;color:#15803d}
+    .badge-gold{background:#fef3c7;color:#92400e}
+    .badge-navy{background:#e0e7ff;color:var(--navy)}
+
+    /* ── Section visibility ── */
+    .section{display:none}.section.active{display:block}
+
+    /* ── Page title ── */
+    .page-title{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:4px;display:flex;align-items:center;gap:10px}
+    .page-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+
+    /* ────────────────────────────────────────
+       CONFIGURACIÓN: Selector de pares
+    ──────────────────────────────────────── */
+    .pairs-selector{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .pairs-display{font-size:32px;font-weight:900;color:var(--navy);min-width:48px;text-align:center;line-height:1}
+    .pairs-label-row{display:flex;align-items:center;gap:6px}
+    .range-wrap{flex:1;min-width:200px;max-width:400px}
+    input[type=range]{width:100%;height:6px;border-radius:3px;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--blue) 0%,var(--blue) var(--fill,33%),var(--border-dark) var(--fill,33%));cursor:pointer;outline:none}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:var(--blue);border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer}
+    input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--blue);border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer}
+    .range-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+
+    /* ────────────────────────────────────────
+       CONFIGURACIÓN: Grid de imágenes
+    ──────────────────────────────────────── */
+    .cards-grid-config{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:6px}
+    .card-slot{border:2px dashed var(--border-dark);border-radius:var(--radius-lg);background:#f8fafc;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;cursor:pointer;transition:all .2s;position:relative;min-height:140px;justify-content:center}
+    .card-slot:hover{border-color:var(--blue);background:var(--blue-light)}
+    .card-slot.has-image{border-style:solid;border-color:var(--blue-mid);background:#fff}
+    .card-slot-img{width:72px;height:72px;border-radius:var(--radius);object-fit:cover;box-shadow:var(--shadow-md)}
+    .card-slot-default{width:72px;height:72px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(135deg,var(--blue-light),var(--blue-mid))}
+    .card-slot-label{font-size:11px;font-weight:600;color:#475569;text-align:center;word-break:break-word;max-width:100%;line-height:1.3}
+    .card-slot-num{position:absolute;top:6px;left:8px;font-size:10px;font-weight:700;color:var(--blue);background:var(--blue-light);border-radius:6px;padding:1px 5px}
+    .card-slot-del{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--err);color:#fff;border:none;cursor:pointer;font-size:12px;display:none;align-items:center;justify-content:center;padding:0;line-height:1}
+    .card-slot.has-image .card-slot-del{display:flex}
+    .card-slot-add-hint{font-size:11px;color:var(--muted);text-align:center;line-height:1.4;margin-top:2px}
+
+    /* ── Modal de edición de tarjeta ── */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,37,87,.5);z-index:200;align-items:center;justify-content:center;padding:20px}
+    .modal-overlay.open{display:flex}
+    .modal-box{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:min(500px,100%);max-height:90vh;display:flex;flex-direction:column;animation:modalIn .2s ease}
+    @keyframes modalIn{from{opacity:0;transform:translateY(-16px) scale(.97)}to{opacity:1;transform:none}}
+    .modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);background:var(--navy);border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+    .modal-hdr h3{font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+    .modal-body{padding:20px;overflow-y:auto;flex:1}
+    .modal-ftr{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;background:#fafafa;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+    .btn-icon{background:none;border:none;cursor:pointer;padding:4px;border-radius:6px;color:rgba(255,255,255,.7);display:flex;align-items:center;transition:all .12s}
+    .btn-icon:hover{background:rgba(255,255,255,.15);color:#fff}
+
+    /* Preview de imagen en modal */
+    .img-preview-area{border:2px dashed var(--border-dark);border-radius:var(--radius-lg);background:#f8fafc;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;margin-bottom:14px}
+    .img-preview-area:hover{border-color:var(--blue);background:var(--blue-light)}
+    .img-preview-area img{max-height:200px;max-width:100%;border-radius:var(--radius);object-fit:contain}
+    .img-preview-area .img-placeholder{text-align:center;color:var(--muted)}
+    .img-preview-area .img-placeholder svg{opacity:.4;margin-bottom:6px}
+    .img-preview-area .img-placeholder p{font-size:12px;line-height:1.5}
+
+    /* Default icons palette */
+    .default-icons-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+    .default-icon-btn{border:2px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;font-size:22px;padding:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;transition:all .15s}
+    .default-icon-btn:hover{border-color:var(--blue);background:var(--blue-light);transform:scale(1.1)}
+    .default-icon-btn.selected{border-color:var(--blue);background:var(--blue-light);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+
+    /* ────────────────────────────────────────
+       STATS BAR
+    ──────────────────────────────────────── */
+    .stats-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .stat-chip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;box-shadow:var(--shadow);flex:1;min-width:100px}
+    .stat-chip-icon{width:36px;height:36px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .stat-chip-icon.blue{background:var(--blue-light);color:var(--blue)}
+    .stat-chip-icon.gold{background:var(--gold-light);color:var(--gold)}
+    .stat-chip-icon.ok{background:var(--ok-bg);color:var(--ok)}
+    .stat-chip-icon.navy{background:#e0e7ff;color:var(--navy)}
+    .stat-chip-info{}
+    .stat-chip-value{font-size:22px;font-weight:800;color:var(--navy);line-height:1}
+    .stat-chip-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+    @media(max-width:480px){.stat-chip{min-width:calc(50% - 4px);flex:none}.stat-chip-value{font-size:18px}}
+
+    /* ────────────────────────────────────────
+       TABLERO DE JUEGO
+    ──────────────────────────────────────── */
+    .game-board{display:grid;gap:10px;width:100%;justify-items:center}
+    @media(max-width:480px){.game-board{gap:6px}}
+
+    /* Cada carta */
+    .game-card{cursor:pointer;perspective:700px;user-select:none;-webkit-tap-highlight-color:transparent}
+    .game-card-inner{position:relative;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,.2,.2,1);width:100%;height:100%}
+    .game-card.flipped .game-card-inner,.game-card.matched .game-card-inner{transform:rotateY(180deg)}
+    .game-card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+    /* Dorso (face-down) */
+    .game-card-back{background:linear-gradient(135deg,var(--navy) 0%,#1e3a8a 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+    .game-card-back-pattern{position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:8px 8px}
+    .game-card-back-logo{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;z-index:1}
+    .game-card-back-logo svg{opacity:.6}
+    .game-card-back-logo span{font-size:9px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.5px;text-transform:uppercase}
+    /* Frente (face-up) */
+    .game-card-front{transform:rotateY(180deg);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;border:2px solid var(--border)}
+    .game-card-front img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+    .game-card-front .card-emoji{font-size:clamp(24px,5vw,44px);line-height:1}
+    .game-card-front .card-label{font-size:clamp(9px,1.5vw,12px);font-weight:700;color:#475569;text-align:center;word-break:break-word;line-height:1.3;max-width:100%}
+    /* Matched state */
+    .game-card.matched .game-card-front{background:var(--ok-bg);border-color:#86efac}
+    .game-card.matched .game-card-inner{transform:rotateY(180deg)}
+    /* Wrong flash */
+    .game-card.wrong .game-card-back{animation:wrongFlash .4s ease}
+    @keyframes wrongFlash{0%,100%{background:linear-gradient(135deg,var(--navy),#1e3a8a)}50%{background:linear-gradient(135deg,#b91c1c,#dc2626)}}
+    /* Click disabled */
+    .game-card.no-click{pointer-events:none}
+    /* Hover */
+    .game-card:not(.flipped):not(.matched):hover .game-card-back{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 100%)}
+    .game-card:not(.flipped):not(.matched):hover .game-card-inner{transform:translateY(-3px) scale(1.03);box-shadow:var(--shadow-lg)}
+
+    /* ────────────────────────────────────────
+       MODAL DE VICTORIA
+    ──────────────────────────────────────── */
+    .win-overlay{display:none;position:fixed;inset:0;background:rgba(15,37,87,.65);z-index:500;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+    .win-overlay.open{display:flex}
+    .win-box{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:min(520px,100%);animation:winIn .4s cubic-bezier(.34,1.56,.64,1);text-align:center;overflow:hidden}
+    @keyframes winIn{from{opacity:0;transform:scale(.7) translateY(40px)}to{opacity:1;transform:none}}
+    .win-header{background:linear-gradient(135deg,var(--navy),#1d4ed8);padding:32px 24px 24px;position:relative;overflow:hidden}
+    .win-header-bg{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 0,transparent 50%);background-size:10px 10px}
+    .win-trophy{font-size:64px;margin-bottom:8px;position:relative;z-index:1;animation:trophyBounce .6s ease .2s both}
+    @keyframes trophyBounce{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+    .win-title{font-size:24px;font-weight:900;color:#fff;position:relative;z-index:1;margin-bottom:6px}
+    .win-subtitle{font-size:13px;color:rgba(255,255,255,.7);position:relative;z-index:1}
+    .win-body{padding:24px}
+    .win-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+    .win-stat{background:var(--bg);border-radius:var(--radius);padding:14px 8px}
+    .win-stat-value{font-size:26px;font-weight:900;color:var(--navy)}
+    .win-stat-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+    .win-rating{font-size:28px;margin-bottom:12px;letter-spacing:2px}
+    .win-rating-label{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:16px}
+    .win-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+    /* ── Confetti ── */
+    .confetti-container{position:fixed;inset:0;pointer-events:none;z-index:600;overflow:hidden}
+    .confetti-piece{position:absolute;top:-20px;width:10px;height:10px;border-radius:2px;animation:confettiFall linear forwards}
+    @keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+    /* ────────────────────────────────────────
+       GAME TOOLBAR
+    ──────────────────────────────────────── */
+    .game-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+    .game-toolbar .spacer{flex:1}
+
+    /* ── Game paused overlay ── */
+    .board-wrap{position:relative}
+    .pause-overlay{display:none;position:absolute;inset:0;background:rgba(15,37,87,.6);z-index:10;border-radius:var(--radius-lg);align-items:center;justify-content:center;flex-direction:column;gap:12px;backdrop-filter:blur(6px)}
+    .pause-overlay.visible{display:flex}
+    .pause-text{font-size:24px;font-weight:800;color:#fff;text-align:center}
+    .pause-sub{font-size:13px;color:rgba(255,255,255,.7);text-align:center}
+
+    /* ── Page Footer ── */
+    .page-footer{text-align:center;padding:22px 20px 20px;font-size:11px;color:var(--muted);line-height:1.7;flex-shrink:0}
+    .page-footer strong{color:#475569;font-weight:700}
+
+    /* ── Hint / Info box ── */
+    .info-box{display:flex;align-items:flex-start;gap:10px;background:var(--blue-light);border:1px solid var(--blue-mid);border-left:4px solid var(--blue);border-radius:var(--radius);padding:12px 14px;font-size:12px;color:#1e40af;line-height:1.6;margin-bottom:16px}
+    .info-box svg{flex-shrink:0;margin-top:1px}
+    .info-box strong{color:var(--navy)}
+
+    /* ── Grid preset chips ── */
+    .preset-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+    .preset-chip{border:1.5px solid var(--border-dark);border-radius:20px;background:#fff;padding:5px 14px;font-size:12px;font-weight:600;color:#475569;cursor:pointer;transition:all .15s}
+    .preset-chip:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+    .preset-chip.active{border-color:var(--blue);color:var(--blue);background:var(--blue-light);font-weight:700}
+
+    /* ── Upload area highlight ── */
+    .img-preview-area.drag-over{border-color:var(--blue);background:var(--blue-light);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+
+    /* ── Input file hidden ── */
+    input[type=file]{display:none}
+
+    /* ── Responsive adjustments ── */
+    @media(max-width:400px){
+      .win-stats{grid-template-columns:1fr 1fr}
+      .win-stat:last-child{grid-column:span 2}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ TOPBAR ═══════════════ -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Campamento 2026
+  </div>
+  <div class="topbar-divider"></div>
+  <span class="topbar-tag">Juego de Parejas</span>
+  <div class="topbar-spacer"></div>
+  <a class="btn btn-ghost-white btn-sm" href="campamento-login.html">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Inicio
+  </a>
+</header>
+
+<!-- ═══════════════ BODY ═══════════════ -->
+<div class="page-body">
+
+  <!-- ══════════════════════════════════
+       SECCIÓN: CONFIGURACIÓN
+  ══════════════════════════════════ -->
+  <section class="section active" id="section-config">
+    <div class="page-title">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      Juego de Parejas
+    </div>
+    <div class="page-sub">Configura tu juego, agrega imágenes y ¡a jugar!</div>
+
+    <div class="info-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div><strong>¿Cómo jugar?</strong> Configura la cantidad de pares, personaliza las tarjetas con imágenes o emojis, y presiona <strong>Iniciar Juego</strong>. Voltea las tarjetas de a dos para encontrar las parejas. ¡El objetivo es encontrarlas todas en el menor tiempo posible!</div>
+    </div>
+
+    <!-- ── Cantidad de pares ── -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Cantidad de pares
+        </span>
+        <span class="badge badge-navy" id="pairsBadge">6 pares · 12 tarjetas</span>
+      </div>
+      <div class="card-body">
+        <div class="preset-chips" id="presetChips">
+          <button class="preset-chip" data-pairs="4">4 pares</button>
+          <button class="preset-chip active" data-pairs="6">6 pares</button>
+          <button class="preset-chip" data-pairs="8">8 pares</button>
+          <button class="preset-chip" data-pairs="10">10 pares</button>
+          <button class="preset-chip" data-pairs="12">12 pares</button>
+          <button class="preset-chip" data-pairs="15">15 pares</button>
+          <button class="preset-chip" data-pairs="18">18 pares</button>
+        </div>
+        <div class="pairs-selector">
+          <div style="flex:1">
+            <div class="range-wrap">
+              <input type="range" id="pairsRange" min="2" max="18" value="6" step="1" />
+              <div class="range-labels"><span>2</span><span>5</span><span>9</span><span>13</span><span>18</span></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+            <div class="pairs-display" id="pairsValue">6</div>
+            <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">pares</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Configuración de imágenes ── -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Imágenes de las tarjetas
+        </span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="badge badge-blue" id="imagesCountBadge">0 / 6 configuradas</span>
+          <button class="btn btn-secondary btn-sm" id="clearImagesBtn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            Limpiar todo
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px">
+          Haz clic en cada tarjeta para configurar su imagen o emoji. Si dejas una tarjeta sin imagen, se usará el emoji predeterminado.
+        </p>
+        <div class="cards-grid-config" id="cardsGridConfig">
+          <!-- se genera dinámicamente -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Opciones del juego ── -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          Opciones del juego
+        </span>
+      </div>
+      <div class="card-body" style="display:flex;gap:20px;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:500">
+          <input type="checkbox" id="optTimer" checked style="width:16px;height:16px;accent-color:var(--blue)" />
+          Mostrar cronómetro
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:500">
+          <input type="checkbox" id="optShuffle" checked style="width:16px;height:16px;accent-color:var(--blue)" />
+          Mezclar en cada juego
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:500">
+          <input type="checkbox" id="optLabels" checked style="width:16px;height:16px;accent-color:var(--blue)" />
+          Mostrar etiquetas en tarjetas
+        </label>
+      </div>
+    </div>
+
+    <!-- ── Acciones ── -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:32px">
+      <button class="btn btn-secondary" id="loadConfigBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Restaurar guardado
+      </button>
+      <button class="btn btn-secondary" id="saveConfigBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Guardar configuración
+      </button>
+      <button class="btn btn-success btn-lg" id="startGameBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Iniciar Juego
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       SECCIÓN: JUEGO
+  ══════════════════════════════════ -->
+  <section class="section" id="section-game">
+
+    <!-- Barra de estadísticas -->
+    <div class="stats-bar">
+      <div class="stat-chip">
+        <div class="stat-chip-icon blue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="stat-chip-info">
+          <div class="stat-chip-value" id="statTime">00:00</div>
+          <div class="stat-chip-label">Tiempo</div>
+        </div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip-icon gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </div>
+        <div class="stat-chip-info">
+          <div class="stat-chip-value" id="statMoves">0</div>
+          <div class="stat-chip-label">Movimientos</div>
+        </div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip-icon ok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stat-chip-info">
+          <div class="stat-chip-value" id="statMatches">0</div>
+          <div class="stat-chip-label">Parejas</div>
+        </div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip-icon navy">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div class="stat-chip-info">
+          <div class="stat-chip-value" id="statTotal">0</div>
+          <div class="stat-chip-label">Total pares</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toolbar del juego -->
+    <div class="game-toolbar">
+      <button class="btn btn-secondary btn-sm" id="pauseBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="pauseIcon"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        <span id="pauseText">Pausar</span>
+      </button>
+      <button class="btn btn-secondary btn-sm" id="restartBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5L1 10"/></svg>
+        Reiniciar
+      </button>
+      <div class="spacer"></div>
+      <button class="btn btn-secondary btn-sm" id="goConfigBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        Configuración
+      </button>
+    </div>
+
+    <!-- Tablero con overlay de pausa -->
+    <div class="board-wrap">
+      <div class="pause-overlay" id="pauseOverlay">
+        <div style="font-size:48px">⏸</div>
+        <div class="pause-text">Juego pausado</div>
+        <div class="pause-sub">Haz clic en "Continuar" para reanudar</div>
+        <button class="btn btn-primary" id="resumeBtn" style="margin-top:8px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Continuar
+        </button>
+      </div>
+      <div class="game-board" id="gameBoard">
+        <!-- tarjetas generadas dinámicamente -->
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- /page-body -->
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="page-footer">
+  <strong>© 2026 Ministerio Generación Escogida &amp; Juventud Extrema</strong><br>
+  Juego de Parejas · Campamento 2026
+</footer>
+
+<!-- ═══════════════ MODAL EDITAR TARJETA ═══════════════ -->
+<div class="modal-overlay" id="cardEditModal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Configurar tarjeta <span id="editCardNum"></span>
+      </h3>
+      <button class="btn-icon" id="closeCardModal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <!-- Etiqueta -->
+      <div class="form-group">
+        <label class="form-label">Etiqueta / Nombre de la tarjeta</label>
+        <input class="form-control" id="editCardLabel" placeholder="ej. Mariposa, Jesús, Amor…" maxlength="30" />
+      </div>
+
+      <!-- Tipo de contenido -->
+      <div class="form-group">
+        <label class="form-label">Tipo de contenido</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:500;flex:1;min-width:120px;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius);transition:all .15s" id="typeImgLabel">
+            <input type="radio" name="cardType" value="image" id="typeImg" style="accent-color:var(--blue)" />
+            Imagen personalizada
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:500;flex:1;min-width:120px;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius);transition:all .15s" id="typeEmojiLabel">
+            <input type="radio" name="cardType" value="emoji" id="typeEmoji" checked style="accent-color:var(--blue)" />
+            Emoji / Ícono
+          </label>
+        </div>
+      </div>
+
+      <!-- Panel imagen -->
+      <div id="panelImage">
+        <label class="form-label">Imagen (arrastra o haz clic para subir)</label>
+        <div class="img-preview-area" id="imgDropArea">
+          <div class="img-placeholder" id="imgPlaceholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <p>Arrastra una imagen aquí<br>o haz clic para seleccionar</p>
+            <p style="font-size:10px;color:var(--muted);margin-top:4px">JPG, PNG, GIF, WebP · Máx. recomendado: 500KB</p>
+          </div>
+          <img id="imgPreview" style="display:none;max-height:200px;max-width:100%;border-radius:var(--radius)" />
+        </div>
+        <input type="file" id="fileInput" accept="image/*" />
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn btn-secondary btn-sm" id="uploadBtn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+            Subir imagen
+          </button>
+          <button class="btn btn-danger btn-sm" id="removeImgBtn" style="display:none">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            Quitar imagen
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel emoji -->
+      <div id="panelEmoji">
+        <label class="form-label" style="margin-bottom:8px">Selecciona un emoji o ícono</label>
+        <div class="default-icons-grid" id="emojiGrid">
+          <!-- se genera dinámicamente -->
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:4px">
+          <input class="form-control" id="customEmoji" placeholder="Pega tu propio emoji…" style="max-width:180px;font-size:20px;text-align:center" maxlength="4" />
+          <span style="font-size:12px;color:var(--muted)">o escribe uno personalizado</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-primary" id="saveCardEdit">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Guardar tarjeta
+      </button>
+      <button class="btn btn-secondary" id="cancelCardEdit">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MODAL DE VICTORIA ═══════════════ -->
+<div class="win-overlay" id="winOverlay">
+  <div class="win-box">
+    <div class="win-header">
+      <div class="win-header-bg"></div>
+      <div class="win-trophy">🏆</div>
+      <div class="win-title">¡Felicitaciones!</div>
+      <div class="win-subtitle">Encontraste todas las parejas</div>
+    </div>
+    <div class="win-body">
+      <div class="win-stats">
+        <div class="win-stat">
+          <div class="win-stat-value" id="winTime">00:00</div>
+          <div class="win-stat-label">Tiempo</div>
+        </div>
+        <div class="win-stat">
+          <div class="win-stat-value" id="winMoves">0</div>
+          <div class="win-stat-label">Movimientos</div>
+        </div>
+        <div class="win-stat">
+          <div class="win-stat-value" id="winPairs">0</div>
+          <div class="win-stat-label">Pares</div>
+        </div>
+      </div>
+      <div class="win-rating" id="winRating">⭐⭐⭐</div>
+      <div class="win-rating-label" id="winRatingLabel">¡Excelente!</div>
+      <div class="win-actions">
+        <button class="btn btn-primary btn-lg" id="winPlayAgain">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5L1 10"/></svg>
+          Jugar de nuevo
+        </button>
+        <button class="btn btn-secondary btn-lg" id="winGoConfig">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          Nueva configuración
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONFETTI CONTAINER ═══════════════ -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   CONSTANTES Y ESTADO GLOBAL
+═══════════════════════════════════════════════════ */
+const DEFAULT_EMOJIS = [
+  '🌟','⭐','🌙','☀️','🌈','🌸','🦋','🐝','🌺','🍀',
+  '🎵','🎨','🎯','⚽','🏀','🎸','🎪','🎭','🎠','🎡',
+  '🦁','🐘','🦊','🐳','🦅','🐬','🦄','🐙','🦋','🐸',
+  '🍎','🍊','🍋','🍇','🍓','🥝','🍒','🍑','🥭','🍌',
+  '✝️','📖','🙏','❤️','🕊️','🌿','💎','🔑','🌹','👑',
+  '🏔️','🌊','🌋','🏝️','🌅','🌌','🌻','🍁','🌷','🌴'
+];
+
+const CARD_COLORS = [
+  '#eff6ff','#fef3c7','#f0fdf4','#fdf4ff','#fff7ed',
+  '#ecfdf5','#fffbeb','#fef2f2','#f0f9ff','#f5f3ff',
+  '#fafaf9','#ecfeff','#fff1f2','#f7fee7','#fdf2f8'
+];
+
+let STATE = {
+  pairs: 6,
+  cards: [],           // [{id, label, type:'emoji'|'image', content:'emoji'|'base64'}]
+  options: { timer: true, shuffle: true, labels: true }
+};
+
+let GAME = {
+  cards: [],           // tarjetas mezcladas (cada par aparece 2 veces)
+  flipped: [],         // indices de cartas volteadas (max 2)
+  matched: new Set(),  // indices de cartas emparejadas
+  moves: 0,
+  seconds: 0,
+  timerInterval: null,
+  paused: false,
+  locked: false,
+  started: false
+};
+
+let editingCardIndex = -1;
+let editCardBase64 = null;
+
+/* ═══════════════════════════════════════════════════
+   INICIALIZACIÓN
+═══════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  initEmojis();
+  loadConfigFromStorage();
+  renderConfigGrid();
+  updatePairsBadge();
+  syncRangeGradient();
+  bindConfigEvents();
+  bindGameEvents();
+  bindModalEvents();
+  bindWinEvents();
+});
+
+/* ═══════════════════════════════════════════════════
+   EMOJIS GRID EN MODAL
+═══════════════════════════════════════════════════ */
+function initEmojis() {
+  const grid = document.getElementById('emojiGrid');
+  grid.innerHTML = '';
+  DEFAULT_EMOJIS.forEach((emoji, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'default-icon-btn';
+    btn.textContent = emoji;
+    btn.dataset.emoji = emoji;
+    btn.title = emoji;
+    btn.addEventListener('click', () => {
+      grid.querySelectorAll('.default-icon-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('customEmoji').value = emoji;
+    });
+    grid.appendChild(btn);
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   CONFIGURACIÓN: EVENTOS
+═══════════════════════════════════════════════════ */
+function bindConfigEvents() {
+  const range = document.getElementById('pairsRange');
+  range.addEventListener('input', () => {
+    STATE.pairs = parseInt(range.value);
+    document.getElementById('pairsValue').textContent = STATE.pairs;
+    syncPresetChips();
+    syncRangeGradient();
+    ensureCardsArray();
+    renderConfigGrid();
+    updatePairsBadge();
+  });
+
+  // Preset chips
+  document.getElementById('presetChips').addEventListener('click', e => {
+    const chip = e.target.closest('.preset-chip');
+    if (!chip) return;
+    STATE.pairs = parseInt(chip.dataset.pairs);
+    range.value = STATE.pairs;
+    document.getElementById('pairsValue').textContent = STATE.pairs;
+    syncPresetChips();
+    syncRangeGradient();
+    ensureCardsArray();
+    renderConfigGrid();
+    updatePairsBadge();
+  });
+
+  document.getElementById('startGameBtn').addEventListener('click', startGame);
+  document.getElementById('saveConfigBtn').addEventListener('click', saveConfigToStorage);
+  document.getElementById('loadConfigBtn').addEventListener('click', () => {
+    loadConfigFromStorage();
+    renderConfigGrid();
+    updatePairsBadge();
+    showToast('Configuración restaurada');
+  });
+  document.getElementById('clearImagesBtn').addEventListener('click', () => {
+    STATE.cards.forEach(c => { c.type = 'emoji'; c.content = DEFAULT_EMOJIS[c.id % DEFAULT_EMOJIS.length]; });
+    renderConfigGrid();
+    updateImagesCount();
+    showToast('Imágenes eliminadas');
+  });
+
+  // Options
+  document.getElementById('optTimer').addEventListener('change', e => STATE.options.timer = e.target.checked);
+  document.getElementById('optShuffle').addEventListener('change', e => STATE.options.shuffle = e.target.checked);
+  document.getElementById('optLabels').addEventListener('change', e => STATE.options.labels = e.target.checked);
+}
+
+function syncPresetChips() {
+  document.querySelectorAll('.preset-chip').forEach(c => {
+    c.classList.toggle('active', parseInt(c.dataset.pairs) === STATE.pairs);
+  });
+}
+
+function syncRangeGradient() {
+  const range = document.getElementById('pairsRange');
+  const min = parseInt(range.min), max = parseInt(range.max), val = parseInt(range.value);
+  const pct = ((val - min) / (max - min) * 100).toFixed(1);
+  range.style.setProperty('--fill', pct + '%');
+}
+
+function updatePairsBadge() {
+  document.getElementById('pairsBadge').textContent = `${STATE.pairs} pares · ${STATE.pairs * 2} tarjetas`;
+}
+
+function ensureCardsArray() {
+  while (STATE.cards.length < STATE.pairs) {
+    const id = STATE.cards.length;
+    STATE.cards.push({ id, label: `Tarjeta ${id + 1}`, type: 'emoji', content: DEFAULT_EMOJIS[id % DEFAULT_EMOJIS.length] });
+  }
+}
+
+function updateImagesCount() {
+  const custom = STATE.cards.slice(0, STATE.pairs).filter(c => c.type === 'image').length;
+  document.getElementById('imagesCountBadge').textContent = `${custom} / ${STATE.pairs} con imagen`;
+}
+
+/* ─── RENDER GRID DE CONFIGURACIÓN ─── */
+function renderConfigGrid() {
+  ensureCardsArray();
+  const grid = document.getElementById('cardsGridConfig');
+  grid.innerHTML = '';
+
+  for (let i = 0; i < STATE.pairs; i++) {
+    const card = STATE.cards[i];
+    const slot = document.createElement('div');
+    slot.className = 'card-slot' + (card.type === 'image' ? ' has-image' : '');
+    slot.dataset.index = i;
+
+    const numBadge = document.createElement('span');
+    numBadge.className = 'card-slot-num';
+    numBadge.textContent = `#${i + 1}`;
+    slot.appendChild(numBadge);
+
+    // Imagen o emoji
+    if (card.type === 'image' && card.content) {
+      const img = document.createElement('img');
+      img.className = 'card-slot-img';
+      img.src = card.content;
+      img.alt = card.label;
+      slot.appendChild(img);
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'card-slot-del';
+      delBtn.innerHTML = '×';
+      delBtn.title = 'Quitar imagen';
+      delBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        STATE.cards[i].type = 'emoji';
+        STATE.cards[i].content = DEFAULT_EMOJIS[i % DEFAULT_EMOJIS.length];
+        renderConfigGrid();
+        updateImagesCount();
+      });
+      slot.appendChild(delBtn);
+    } else {
+      const def = document.createElement('div');
+      def.className = 'card-slot-default';
+      def.textContent = card.content || DEFAULT_EMOJIS[i % DEFAULT_EMOJIS.length];
+      slot.appendChild(def);
+    }
+
+    const lbl = document.createElement('span');
+    lbl.className = 'card-slot-label';
+    lbl.textContent = card.label || `Tarjeta ${i + 1}`;
+    slot.appendChild(lbl);
+
+    const hint = document.createElement('span');
+    hint.className = 'card-slot-add-hint';
+    hint.textContent = 'Clic para editar';
+    slot.appendChild(hint);
+
+    slot.addEventListener('click', () => openCardModal(i));
+    grid.appendChild(slot);
+  }
+
+  updateImagesCount();
+}
+
+/* ═══════════════════════════════════════════════════
+   MODAL: EDITAR TARJETA
+═══════════════════════════════════════════════════ */
+function bindModalEvents() {
+  document.getElementById('closeCardModal').addEventListener('click', closeCardModal);
+  document.getElementById('cancelCardEdit').addEventListener('click', closeCardModal);
+  document.getElementById('saveCardEdit').addEventListener('click', saveCardEdit);
+  document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+  document.getElementById('fileInput').addEventListener('change', handleFileInput);
+  document.getElementById('removeImgBtn').addEventListener('click', removeCurrentImage);
+
+  // Toggle tipo
+  document.getElementById('typeImg').addEventListener('change', () => showContentPanel('image'));
+  document.getElementById('typeEmoji').addEventListener('change', () => showContentPanel('emoji'));
+
+  // Drag & Drop en área de imagen
+  const dropArea = document.getElementById('imgDropArea');
+  dropArea.addEventListener('click', () => document.getElementById('fileInput').click());
+  dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.classList.add('drag-over'); });
+  dropArea.addEventListener('dragleave', () => dropArea.classList.remove('drag-over'));
+  dropArea.addEventListener('drop', e => {
+    e.preventDefault();
+    dropArea.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) convertFileToBase64(file);
+  });
+
+  // Radio label styles
+  ['typeImg','typeEmoji'].forEach(id => {
+    document.getElementById(id).addEventListener('change', () => {
+      document.getElementById('typeImgLabel').style.borderColor = document.getElementById('typeImg').checked ? 'var(--blue)' : 'var(--border)';
+      document.getElementById('typeEmojiLabel').style.borderColor = document.getElementById('typeEmoji').checked ? 'var(--blue)' : 'var(--border)';
+    });
+  });
+}
+
+function openCardModal(index) {
+  editingCardIndex = index;
+  const card = STATE.cards[index];
+  editCardBase64 = card.type === 'image' ? card.content : null;
+
+  document.getElementById('editCardNum').textContent = `#${index + 1}`;
+  document.getElementById('editCardLabel').value = card.label || '';
+
+  if (card.type === 'image') {
+    document.getElementById('typeImg').checked = true;
+    showContentPanel('image');
+    if (card.content) showImagePreview(card.content);
+  } else {
+    document.getElementById('typeEmoji').checked = true;
+    showContentPanel('emoji');
+    document.getElementById('customEmoji').value = card.content || DEFAULT_EMOJIS[index % DEFAULT_EMOJIS.length];
+    // Select in grid
+    document.querySelectorAll('.default-icon-btn').forEach(b => {
+      b.classList.toggle('selected', b.dataset.emoji === card.content);
+    });
+  }
+
+  // Sync radio label styles
+  document.getElementById('typeImgLabel').style.borderColor = card.type === 'image' ? 'var(--blue)' : 'var(--border)';
+  document.getElementById('typeEmojiLabel').style.borderColor = card.type !== 'image' ? 'var(--blue)' : 'var(--border)';
+
+  document.getElementById('cardEditModal').classList.add('open');
+}
+
+function closeCardModal() {
+  document.getElementById('cardEditModal').classList.remove('open');
+  editingCardIndex = -1;
+  editCardBase64 = null;
+  clearImagePreview();
+}
+
+function showContentPanel(type) {
+  document.getElementById('panelImage').style.display = type === 'image' ? 'block' : 'none';
+  document.getElementById('panelEmoji').style.display = type === 'emoji' ? 'block' : 'none';
+}
+
+function handleFileInput(e) {
+  const file = e.target.files[0];
+  if (file) convertFileToBase64(file);
+  e.target.value = '';
+}
+
+function convertFileToBase64(file) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    editCardBase64 = ev.target.result;
+    showImagePreview(editCardBase64);
+  };
+  reader.readAsDataURL(file);
+}
+
+function showImagePreview(src) {
+  const img = document.getElementById('imgPreview');
+  const placeholder = document.getElementById('imgPlaceholder');
+  img.src = src;
+  img.style.display = 'block';
+  placeholder.style.display = 'none';
+  document.getElementById('removeImgBtn').style.display = 'inline-flex';
+  document.getElementById('imgDropArea').style.cursor = 'default';
+}
+
+function clearImagePreview() {
+  const img = document.getElementById('imgPreview');
+  const placeholder = document.getElementById('imgPlaceholder');
+  img.src = '';
+  img.style.display = 'none';
+  placeholder.style.display = 'flex';
+  document.getElementById('removeImgBtn').style.display = 'none';
+  document.getElementById('imgDropArea').style.cursor = 'pointer';
+  editCardBase64 = null;
+}
+
+function removeCurrentImage() {
+  clearImagePreview();
+}
+
+function saveCardEdit() {
+  if (editingCardIndex < 0) return;
+  const card = STATE.cards[editingCardIndex];
+  card.label = document.getElementById('editCardLabel').value.trim() || `Tarjeta ${editingCardIndex + 1}`;
+  const useImage = document.getElementById('typeImg').checked;
+
+  if (useImage) {
+    if (!editCardBase64) { showToast('Selecciona una imagen primero', 'warn'); return; }
+    card.type = 'image';
+    card.content = editCardBase64;
+  } else {
+    const emoji = document.getElementById('customEmoji').value.trim() || DEFAULT_EMOJIS[editingCardIndex % DEFAULT_EMOJIS.length];
+    card.type = 'emoji';
+    card.content = emoji;
+  }
+
+  closeCardModal();
+  renderConfigGrid();
+  updateImagesCount();
+  showToast('Tarjeta guardada ✓');
+}
+
+/* ═══════════════════════════════════════════════════
+   INICIO DEL JUEGO
+═══════════════════════════════════════════════════ */
+function startGame() {
+  ensureCardsArray();
+  const configCards = STATE.cards.slice(0, STATE.pairs);
+
+  // Crear pares (cada tarjeta aparece 2 veces)
+  let gameCards = [];
+  configCards.forEach((card, idx) => {
+    gameCards.push({ uid: idx * 2,     pairId: idx, label: card.label, type: card.type, content: card.content });
+    gameCards.push({ uid: idx * 2 + 1, pairId: idx, label: card.label, type: card.type, content: card.content });
+  });
+
+  // Mezclar
+  if (STATE.options.shuffle) {
+    for (let i = gameCards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [gameCards[i], gameCards[j]] = [gameCards[j], gameCards[i]];
+    }
+  }
+
+  // Resetear estado de juego
+  GAME.cards = gameCards;
+  GAME.flipped = [];
+  GAME.matched = new Set();
+  GAME.moves = 0;
+  GAME.seconds = 0;
+  GAME.paused = false;
+  GAME.locked = false;
+  GAME.started = false;
+  if (GAME.timerInterval) clearInterval(GAME.timerInterval);
+
+  // Mostrar sección juego
+  showSection('game');
+  renderGameBoard();
+  updateStats();
+
+  // Stats
+  document.getElementById('statTotal').textContent = STATE.pairs;
+  document.getElementById('statTime').textContent = '00:00';
+  document.getElementById('statMoves').textContent = '0';
+  document.getElementById('statMatches').textContent = '0';
+}
+
+/* ─── RENDER TABLERO ─── */
+function renderGameBoard() {
+  const board = document.getElementById('gameBoard');
+  board.innerHTML = '';
+
+  const total = GAME.cards.length;
+  // Calcular columnas ideales
+  const cols = getBoardCols(total);
+  board.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+  // Tamaño de cada carta
+  const cardSize = getCardSize(cols);
+  board.style.setProperty('--card-size', cardSize);
+
+  GAME.cards.forEach((card, index) => {
+    const el = document.createElement('div');
+    el.className = 'game-card';
+    el.dataset.index = index;
+    el.style.width = cardSize;
+    el.style.height = cardSize;
+
+    // Frente (face-up)
+    let frontContent = '';
+    if (card.type === 'image' && card.content) {
+      frontContent = `<img src="${card.content}" alt="${escHtml(card.label)}" />`;
+    } else {
+      frontContent = `<span class="card-emoji">${escHtml(card.content || '❓')}</span>`;
+    }
+    if (STATE.options.labels) {
+      frontContent += `<span class="card-label">${escHtml(card.label)}</span>`;
+    }
+
+    el.innerHTML = `
+      <div class="game-card-inner">
+        <div class="game-card-face game-card-back">
+          <div class="game-card-back-pattern"></div>
+          <div class="game-card-back-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>2026</span>
+          </div>
+        </div>
+        <div class="game-card-face game-card-front">${frontContent}</div>
+      </div>
+    `;
+
+    el.addEventListener('click', () => handleCardClick(index));
+    board.appendChild(el);
+  });
+}
+
+function getBoardCols(total) {
+  if (total <= 4)  return 2;
+  if (total <= 6)  return 3;
+  if (total <= 8)  return 4;
+  if (total <= 12) return 4;
+  if (total <= 16) return 4;
+  if (total <= 20) return 5;
+  if (total <= 24) return 6;
+  if (total <= 30) return 6;
+  return 6;
+}
+
+function getCardSize(cols) {
+  if (cols <= 2) return '120px';
+  if (cols <= 3) return '110px';
+  if (cols <= 4) return '100px';
+  if (cols <= 5) return '88px';
+  return '80px';
+}
+
+/* ─── LÓGICA DE CLIC EN CARTA ─── */
+function handleCardClick(index) {
+  if (GAME.paused || GAME.locked) return;
+  if (GAME.matched.has(index)) return;
+  if (GAME.flipped.includes(index)) return;
+  if (GAME.flipped.length >= 2) return;
+
+  // Iniciar timer al primer clic
+  if (!GAME.started) {
+    GAME.started = true;
+    if (STATE.options.timer) {
+      GAME.timerInterval = setInterval(() => {
+        if (!GAME.paused) {
+          GAME.seconds++;
+          document.getElementById('statTime').textContent = formatTime(GAME.seconds);
+        }
+      }, 1000);
+    }
+  }
+
+  // Voltear carta
+  GAME.flipped.push(index);
+  const el = document.querySelector(`.game-card[data-index="${index}"]`);
+  el.classList.add('flipped');
+
+  if (GAME.flipped.length === 2) {
+    GAME.moves++;
+    updateStats();
+    checkMatch();
+  }
+}
+
+function checkMatch() {
+  const [a, b] = GAME.flipped;
+  const cardA = GAME.cards[a];
+  const cardB = GAME.cards[b];
+
+  if (cardA.pairId === cardB.pairId) {
+    // ¡Pareja encontrada!
+    GAME.matched.add(a);
+    GAME.matched.add(b);
+    GAME.flipped = [];
+
+    const elA = document.querySelector(`.game-card[data-index="${a}"]`);
+    const elB = document.querySelector(`.game-card[data-index="${b}"]`);
+    setTimeout(() => {
+      elA.classList.add('matched');
+      elB.classList.add('matched');
+      updateStats();
+
+      // ¿Ganó?
+      if (GAME.matched.size === GAME.cards.length) {
+        setTimeout(showWin, 600);
+      }
+    }, 200);
+  } else {
+    // No coinciden - mostrar briefly y volver
+    GAME.locked = true;
+    setTimeout(() => {
+      const elA = document.querySelector(`.game-card[data-index="${a}"]`);
+      const elB = document.querySelector(`.game-card[data-index="${b}"]`);
+      elA.classList.remove('flipped');
+      elB.classList.remove('flipped');
+      elA.classList.add('wrong');
+      elB.classList.add('wrong');
+      setTimeout(() => {
+        elA.classList.remove('wrong');
+        elB.classList.remove('wrong');
+      }, 400);
+      GAME.flipped = [];
+      GAME.locked = false;
+    }, 900);
+  }
+}
+
+function updateStats() {
+  document.getElementById('statMoves').textContent = GAME.moves;
+  document.getElementById('statMatches').textContent = GAME.matched.size / 2;
+  document.getElementById('statTotal').textContent = STATE.pairs;
+}
+
+/* ═══════════════════════════════════════════════════
+   EVENTOS DEL JUEGO
+═══════════════════════════════════════════════════ */
+function bindGameEvents() {
+  document.getElementById('pauseBtn').addEventListener('click', togglePause);
+  document.getElementById('resumeBtn').addEventListener('click', togglePause);
+  document.getElementById('restartBtn').addEventListener('click', () => startGame());
+  document.getElementById('goConfigBtn').addEventListener('click', () => {
+    if (GAME.timerInterval) clearInterval(GAME.timerInterval);
+    showSection('config');
+  });
+}
+
+function togglePause() {
+  GAME.paused = !GAME.paused;
+  document.getElementById('pauseOverlay').classList.toggle('visible', GAME.paused);
+  document.getElementById('pauseText').textContent = GAME.paused ? 'Continuar' : 'Pausar';
+  const icon = document.getElementById('pauseIcon');
+  if (GAME.paused) {
+    icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+  } else {
+    icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   VICTORIA
+═══════════════════════════════════════════════════ */
+function showWin() {
+  if (GAME.timerInterval) clearInterval(GAME.timerInterval);
+
+  const time = formatTime(GAME.seconds);
+  const moves = GAME.moves;
+  const pairs = STATE.pairs;
+
+  document.getElementById('winTime').textContent = time;
+  document.getElementById('winMoves').textContent = moves;
+  document.getElementById('winPairs').textContent = pairs;
+
+  // Rating basado en movimientos vs pares
+  const ratio = moves / pairs;
+  let rating, label;
+  if (ratio <= 2.5) { rating = '⭐⭐⭐'; label = '¡Increíble! Memoria perfecta 🧠'; }
+  else if (ratio <= 4) { rating = '⭐⭐'; label = '¡Muy bien! Buen trabajo 👏'; }
+  else { rating = '⭐'; label = 'Completado. ¡Practica más! 💪'; }
+
+  document.getElementById('winRating').textContent = rating;
+  document.getElementById('winRatingLabel').textContent = label;
+  document.getElementById('winOverlay').classList.add('open');
+
+  launchConfetti();
+}
+
+function bindWinEvents() {
+  document.getElementById('winPlayAgain').addEventListener('click', () => {
+    document.getElementById('winOverlay').classList.remove('open');
+    startGame();
+  });
+  document.getElementById('winGoConfig').addEventListener('click', () => {
+    document.getElementById('winOverlay').classList.remove('open');
+    if (GAME.timerInterval) clearInterval(GAME.timerInterval);
+    showSection('config');
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════════════════ */
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  container.innerHTML = '';
+  const colors = ['#1d4ed8','#d97706','#16a34a','#dc2626','#7c3aed','#0891b2','#db2777'];
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left: ${Math.random() * 100}%;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      width: ${6 + Math.random() * 8}px;
+      height: ${6 + Math.random() * 8}px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      animation-duration: ${1.5 + Math.random() * 2}s;
+      animation-delay: ${Math.random() * 0.8}s;
+      opacity: ${0.7 + Math.random() * 0.3};
+    `;
+    container.appendChild(piece);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 4000);
+}
+
+/* ═══════════════════════════════════════════════════
+   PERSISTENCIA (localStorage)
+═══════════════════════════════════════════════════ */
+function saveConfigToStorage() {
+  try {
+    const data = {
+      pairs: STATE.pairs,
+      cards: STATE.cards.slice(0, STATE.pairs).map(c => ({
+        id: c.id, label: c.label, type: c.type,
+        content: c.type === 'emoji' ? c.content : c.content // base64 or emoji
+      })),
+      options: STATE.options
+    };
+    localStorage.setItem('campJuegoParejas_config', JSON.stringify(data));
+    showToast('Configuración guardada ✓');
+  } catch (e) {
+    showToast('No se pudo guardar (posible imagen muy grande)', 'warn');
+  }
+}
+
+function loadConfigFromStorage() {
+  try {
+    const raw = localStorage.getItem('campJuegoParejas_config');
+    if (!raw) { ensureCardsArray(); return; }
+    const data = JSON.parse(raw);
+    STATE.pairs = data.pairs || 6;
+    STATE.cards = data.cards || [];
+    STATE.options = data.options || STATE.options;
+
+    // Sync UI
+    document.getElementById('pairsRange').value = STATE.pairs;
+    document.getElementById('pairsValue').textContent = STATE.pairs;
+    document.getElementById('optTimer').checked = STATE.options.timer;
+    document.getElementById('optShuffle').checked = STATE.options.shuffle;
+    document.getElementById('optLabels').checked = STATE.options.labels;
+    syncPresetChips();
+    syncRangeGradient();
+    ensureCardsArray();
+  } catch (e) {
+    ensureCardsArray();
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   UTILIDADES
+═══════════════════════════════════════════════════ */
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('section-' + name);
+  if (target) target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+  const s = (seconds % 60).toString().padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── Toast notification ── */
+let toastTimer;
+function showToast(msg, type = 'ok') {
+  clearTimeout(toastTimer);
+  let toast = document.getElementById('globalToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'globalToast';
+    toast.style.cssText = `
+      position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);
+      background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);
+      padding:10px 20px;font-size:13px;font-weight:600;z-index:9999;
+      border-left:4px solid;transition:all .25s;pointer-events:none;opacity:0;white-space:nowrap;
+    `;
+    document.body.appendChild(toast);
+  }
+  const colors = { ok: 'var(--ok)', warn: 'var(--gold)', err: 'var(--err)' };
+  toast.style.borderColor = colors[type] || colors.ok;
+  toast.style.color = colors[type] || colors.ok;
+  toast.textContent = msg;
+  toast.style.opacity = '1';
+  toast.style.transform = 'translateX(-50%) translateY(0)';
+  toastTimer = setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(-50%) translateY(10px)';
+  }, 2500);
+}
+</script>
+</body>
+</html>
+

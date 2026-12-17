@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administración · Campamento 2026</title>
+  <style>
+    :root {
+      --navy:#0f2557; --blue:#1d4ed8; --blue-light:#eff6ff; --blue-mid:#bfdbfe;
+      --gold:#d97706; --gold-light:#fffbeb; --bg:#f1f5f9; --surface:#ffffff;
+      --border:#e2e8f0; --border-dark:#cbd5e1; --muted:#64748b; --text:#0f172a;
+      --ok:#16a34a; --ok-bg:#f0fdf4; --err:#dc2626; --err-bg:#fef2f2;
+      --warn:#92400e; --warn-bg:#fffbeb;
+      --radius:10px; --radius-lg:16px; --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+      --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+      --shadow-lg:0 10px 15px rgba(0,0,0,.1),0 4px 6px rgba(0,0,0,.05);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+    /* ── Topbar ── */
+    .topbar{display:flex;align-items:center;gap:12px;padding:0 24px;height:56px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+    .topbar-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:.3px}
+    .topbar-brand svg{opacity:.9}
+    .topbar-divider{width:1px;height:28px;background:rgba(255,255,255,.2);margin:0 4px}
+    .topbar-user{font-size:13px;color:rgba(255,255,255,.8)}
+    .topbar-spacer{flex:1}
+    @media(max-width:540px){
+      .topbar{padding:0 12px;gap:8px}
+      .topbar-brand{font-size:13px}
+      .topbar-user,.topbar-divider{display:none}
+      .btn-logout-text{display:none}
+    }
+    /* ── Buttons ── */
+    .btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:var(--radius);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;text-decoration:none}
+    .btn svg{flex-shrink:0}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:#1e40af}
+    .btn-secondary{background:#fff;color:var(--navy);border:1.5px solid var(--border-dark)}
+    .btn-secondary:hover{background:#f8fafc;border-color:var(--blue)}
+    .btn-ghost-white{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+    .btn-ghost-white:hover{background:rgba(255,255,255,.2)}
+    .btn-danger{background:#fff;color:var(--err);border:1.5px solid #fca5a5}
+    .btn-danger:hover{background:var(--err-bg)}
+    .btn-success{background:#fff;color:var(--ok);border:1.5px solid #86efac}
+    .btn-success:hover{background:var(--ok-bg)}
+    .btn-gold{background:var(--gold);color:#fff}
+    .btn-gold:hover{background:#b45309}
+    .btn-sm{padding:5px 10px;font-size:12px;gap:4px}
+    .btn-excel{background:#107c41;color:#fff;border:1.5px solid #107c41}
+    .btn-excel:hover{background:#0b5e31}
+    .btn-excel:disabled{opacity:.6;cursor:wait}
+    .header-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .export-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+    .export-item{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--radius);background:#fff}
+    .export-item strong{font-size:13px;color:var(--navy)}
+    .export-item small{font-size:11.5px;color:var(--muted);line-height:1.45;flex:1}
+    .export-item .btn{align-self:flex-start}
+    /* WhatsApp button */
+    .btn-whatsapp{background:#25d366;color:#fff}
+    .btn-whatsapp:hover{background:#128c7e}
+    /* ── Layout ── */
+    .layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 56px)}
+    /* ── Sidebar ── */
+    .sidebar{background:var(--surface);border-right:1px solid var(--border);padding:16px 12px}
+    .sidebar-group{margin-bottom:8px}
+    .sidebar-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;padding:8px 12px 4px}
+    .sidebar-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:none;background:transparent;border-radius:var(--radius);cursor:pointer;font-size:13px;font-weight:500;color:#475569;text-align:left;transition:all .15s}
+    .sidebar-item svg{color:var(--muted);flex-shrink:0}
+    .sidebar-item:hover{background:#f1f5f9;color:var(--navy)}
+    .sidebar-item:hover svg{color:var(--navy)}
+    .sidebar-item.active{background:var(--blue-light);color:var(--blue);font-weight:600}
+    .sidebar-item.active svg{color:var(--blue)}
+    /* ── Hamburger ── */
+    .menu-toggle{display:none;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:6px 8px;cursor:pointer;color:#fff;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+    .menu-toggle:hover{background:rgba(255,255,255,.2)}
+    /* ── Sidebar overlay (mobile backdrop) ── */
+    .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(15,37,87,.45);z-index:40;backdrop-filter:blur(2px)}
+    .sidebar-overlay.open{display:block}
+    /* ── Responsive: tablet/mobile ── */
+    @media(max-width:1024px){
+      .layout{grid-template-columns:1fr}
+      .menu-toggle{display:flex}
+      .sidebar{
+        position:fixed;top:56px;left:0;bottom:0;
+        width:260px;z-index:50;
+        transform:translateX(-100%);
+        transition:transform .26s cubic-bezier(.4,0,.2,1);
+        overflow-y:auto;box-shadow:none;
+      }
+      .sidebar.open{transform:translateX(0);box-shadow:var(--shadow-lg)}
+    }
+    /* ── Main ── */
+    .main{padding:20px 24px;overflow-x:hidden}
+    @media(max-width:640px){.main{padding:12px 12px}}
+    .page-title{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:4px}
+    .page-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+    @media(max-width:480px){.page-title{font-size:17px}.page-sub{font-size:12px;margin-bottom:12px}}
+    /* ── Cards ── */
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+    .card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);background:#fafafa;flex-wrap:wrap;gap:8px}
+    .card-title{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+    .card-title svg{color:var(--blue)}
+    .card-body{padding:20px}
+    @media(max-width:480px){.card-body{padding:14px 12px}}
+    /* ── Panels ── */
+    .panel{display:none}.panel.active{display:block}
+    /* ── Grid ── */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+    /* ── Forms ── */
+    .form-group{margin-bottom:12px}
+    .form-label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:5px}
+    .form-control{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font:inherit;font-size:13px;color:var(--text);background:#fff;transition:border .15s}
+    .form-control:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.1)}
+    textarea.form-control{min-height:80px;resize:vertical}
+    select.form-control{cursor:pointer}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+    @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+    .span2{grid-column:span 2}
+    /* ── Type selector (Ingreso/Egreso) ── */
+    .type-selector{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+    .type-option{display:none}
+    .type-option + label{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:2px solid var(--border);border-radius:var(--radius);cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);transition:all .15s}
+    .type-option:checked + label{border-color:var(--blue);background:var(--blue-light);color:var(--blue)}
+    .type-option.egreso:checked + label{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+    /* ── Status ── */
+    .status-bar{min-height:24px;font-size:12px;font-weight:600;padding:0 2px}
+    .status-bar.ok{color:var(--ok)}.status-bar.err{color:var(--err)}
+    /* ── Tables ── */
+    .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border)}
+    .data-table{width:100%;border-collapse:collapse;font-size:13px}
+    .data-table thead th{background:#f8fafc;color:#475569;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+    .data-table tbody td{padding:11px 14px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+    .data-table tbody tr:last-child td{border-bottom:none}
+    .data-table tbody tr:hover td{background:#fafbff}
+    .empty-row td{text-align:center;color:var(--muted);font-style:italic;padding:24px!important}
+    /* ── Badges ── */
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.2px}
+    .badge-pendiente{background:#fef3c7;color:#92400e}
+    .badge-confirmado{background:#dcfce7;color:#15803d}
+    .badge-cancelado{background:#fee2e2;color:#b91c1c}
+    .badge-ingreso-insc{background:#dbeafe;color:#1e40af}
+    .badge-ingreso-don{background:#dcfce7;color:#15803d}
+    .badge-ingreso-otro{background:#e0f2fe;color:#0369a1}
+    .badge-egreso-com{background:#fef3c7;color:#92400e}
+    .badge-egreso-lugar{background:#fce7f3;color:#9d174d}
+    .badge-egreso-otro{background:#f3e8ff;color:#7e22ce}
+    .badge-activo{background:#dcfce7;color:#15803d}
+    .badge-inactivo{background:#f1f5f9;color:#64748b}
+    .badge-admin{background:#ede9fe;color:#6d28d9}
+    .badge-treasurer{background:#fef3c7;color:#92400e}
+    .badge-registrar{background:#dbeafe;color:#1e40af}
+    .badge-viewer{background:#f0fdfa;color:#0f766e}
+    /* ── Viewer notice ── */
+    .viewer-notice{display:flex;align-items:center;gap:8px;background:#f0fdfa;border:1px solid #99f6e4;border-left:4px solid #0f766e;border-radius:var(--radius);padding:10px 14px;font-size:13px;color:#0f766e;font-weight:600;margin-bottom:14px}
+    .viewer-notice svg{flex-shrink:0}
+    /* Montos */
+    .amount-ingreso{color:#15803d;font-weight:700}
+    .amount-egreso{color:#b91c1c;font-weight:700}
+    /* ── Action buttons in table ── */
+    .action-cell{display:flex;gap:6px;align-items:center}
+    /* ── Budget info box ── */
+    .budget-info{background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:var(--radius);padding:10px 14px;font-size:12px;margin-top:-4px;margin-bottom:12px;display:none}
+    .budget-info .bi-row{display:flex;justify-content:space-between;margin-bottom:4px}
+    .budget-info .bi-row:last-child{margin-bottom:0;font-weight:700}
+    /* ── Toolbar ── */
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    /* ── Modal ── */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,37,87,.5);z-index:200;align-items:center;justify-content:center;padding:20px}
+    .modal-box{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column}
+    .modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border)}
+    .modal-hdr h3{font-size:16px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+    .modal-body{padding:20px 24px;overflow-y:auto;flex:1}
+    .modal-ftr{padding:14px 24px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fafafa}
+    .btn-icon{background:none;border:none;cursor:pointer;padding:4px;border-radius:6px;color:var(--muted);display:flex;align-items:center}
+    .btn-icon:hover{background:#f1f5f9;color:var(--text)}
+    /* ── Inline checkbox ── */
+    .check-group{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+    .check-group input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue)}
+    .check-group label{font-size:13px;color:var(--text);cursor:pointer;margin:0}
+    /* Section hint */
+    .hint{font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.5}
+    /* Divider */
+    .divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+    /* ── Report Tabs ── */
+    .report-tabs{display:flex;gap:0;margin-bottom:16px;border-bottom:2px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .report-tab{padding:10px 22px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s;display:flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0}
+    .report-tab:hover{color:var(--navy);background:#f8fafc}
+    .report-tab.active{color:var(--blue);border-bottom-color:var(--blue);background:transparent}
+    .report-panel{display:none}.report-panel.active{display:block}
+    /* ── Stat Cards ── */
+    .stat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+    .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px;text-align:center;box-shadow:var(--shadow)}
+    .stat-card .stat-value{font-size:26px;font-weight:800;color:var(--navy);line-height:1.1}
+    .stat-card .stat-sub{font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.5px}
+    .stat-card.sc-ok{border-top:3px solid var(--ok)}.stat-card.sc-ok .stat-value{color:var(--ok)}
+    .stat-card.sc-err{border-top:3px solid var(--err)}.stat-card.sc-err .stat-value{color:var(--err)}
+    .stat-card.sc-gold{border-top:3px solid var(--gold)}.stat-card.sc-gold .stat-value{color:var(--gold)}
+    .stat-card.sc-blue{border-top:3px solid var(--blue)}.stat-card.sc-blue .stat-value{color:var(--blue)}
+    /* ── Progress bar ── */
+    .prog-bar{display:flex;align-items:center;gap:8px}
+    .prog-track{flex:1;background:#e2e8f0;border-radius:4px;height:8px}
+    .prog-fill{height:8px;border-radius:4px}
+    /* ── Print ── */
+    @media print{.sidebar,.topbar,.report-tabs,.filter-card,.btn{display:none!important}.panel{display:block!important}.report-panel{display:block!important}}
+
+    /* ── Task Briefing (resumen de tareas al entrar) ── */
+    .briefing-btn{position:fixed;bottom:24px;right:24px;z-index:500;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;border:none;cursor:pointer;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;transition:all .2s;padding:0}
+    .briefing-btn:hover{background:var(--blue);transform:scale(1.08)}
+    .briefing-badge{position:absolute;top:-4px;right:-4px;background:var(--err);color:#fff;border-radius:50%;min-width:20px;height:20px;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;padding:0 3px;display:none}
+    .briefing-badge.visible{display:flex}
+    .briefing-panel{position:fixed;bottom:86px;right:24px;z-index:499;width:360px;max-width:calc(100vw - 32px);background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);border:1px solid var(--border);display:none;flex-direction:column;max-height:75vh;overflow:hidden;animation:briefIn .2s ease}
+    .briefing-panel.open{display:flex}
+    @keyframes briefIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .briefing-hdr{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--navy);color:#fff;border-radius:var(--radius-lg) var(--radius-lg) 0 0;flex-shrink:0}
+    .briefing-hdr h4{flex:1;font-size:14px;font-weight:700;margin:0}
+    .briefing-body{overflow-y:auto;flex:1;padding:6px 0}
+    .briefing-section{padding:8px 14px 4px}
+    .briefing-section-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+    .briefing-section-title.red{color:var(--err)}
+    .briefing-section-title.gold{color:var(--gold)}
+    .briefing-section-title.blue{color:var(--blue)}
+    .briefing-section-title.ok{color:var(--ok)}
+    .briefing-item{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:var(--radius);background:#f8fafc;margin-bottom:4px;cursor:pointer;transition:background .12s}
+    .briefing-item:hover{background:var(--blue-light)}
+    .briefing-item-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+    .briefing-item-dot.red{background:var(--err)}
+    .briefing-item-dot.gold{background:var(--gold)}
+    .briefing-item-dot.blue{background:var(--blue)}
+    .briefing-item-title{font-size:12px;font-weight:600;color:var(--text);line-height:1.4}
+    .briefing-item-meta{font-size:11px;color:var(--muted);margin-top:1px}
+    .briefing-empty{font-size:12px;color:var(--muted);font-style:italic;padding:2px 8px 8px}
+    @media(max-width:480px){.briefing-panel{right:8px;left:8px;width:auto}.briefing-btn{bottom:16px;right:16px}}
+
+    /* ── Sticky Notes ── */
+    .notes-form-card .card-body{display:flex;flex-direction:column;gap:0}
+    .notes-color-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+    .notes-color-label{font-size:12px;font-weight:600;color:#475569}
+    .color-swatch{width:26px;height:26px;border-radius:50%;border:2.5px solid transparent;cursor:pointer;transition:all .15s;flex-shrink:0;outline:none}
+    .color-swatch.selected{border-color:var(--navy);transform:scale(1.22);box-shadow:0 0 0 2px rgba(15,37,87,.25)}
+    .notes-meeting-section{margin-bottom:28px}
+    .notes-meeting-header{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+    .notes-meeting-header svg{color:var(--blue)}
+    .notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+    @media(max-width:600px){.notes-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}
+    .sticky-note{border-radius:12px;padding:14px 14px 10px;min-height:130px;display:flex;flex-direction:column;gap:6px;box-shadow:0 3px 10px rgba(0,0,0,.14),2px 3px 0 rgba(0,0,0,.07);position:relative;transition:transform .15s,box-shadow .15s;cursor:default}
+    .sticky-note:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:0 8px 20px rgba(0,0,0,.18),2px 3px 0 rgba(0,0,0,.07)}
+    .sticky-note-title{font-size:13px;font-weight:700;color:rgba(0,0,0,.75);word-break:break-word;line-height:1.4}
+    .sticky-note-content{font-size:12px;color:rgba(0,0,0,.6);line-height:1.6;flex:1;word-break:break-word;white-space:pre-wrap}
+    .sticky-note-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;border-top:1px solid rgba(0,0,0,.1)}
+    .sticky-note-author{font-size:10px;color:rgba(0,0,0,.4);font-weight:600}
+    .sticky-note-actions{display:flex;gap:4px;opacity:0;transition:opacity .15s}
+    .sticky-note:hover .sticky-note-actions{opacity:1}
+    .sticky-note-btn{background:rgba(0,0,0,.1);border:none;border-radius:5px;padding:3px 7px;cursor:pointer;font-size:11px;color:rgba(0,0,0,.55);display:inline-flex;align-items:center;gap:3px;transition:background .12s;font-family:inherit;font-weight:600}
+    .sticky-note-btn:hover{background:rgba(0,0,0,.22)}
+    .sticky-note-btn.del:hover{background:rgba(220,38,38,.18);color:#dc2626}
+    .notes-empty{text-align:center;padding:48px 20px;color:var(--muted);font-style:italic;font-size:13px}
+
+    /* ── Reuniones / Asistencia ── */
+    .meeting-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    @media(max-width:600px){.meeting-cards{grid-template-columns:1fr}}
+    .meeting-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .15s}
+    .meeting-card:hover{box-shadow:var(--shadow-md)}
+    .meeting-card-top{padding:14px 16px 10px;border-left:4px solid var(--blue)}
+    .meeting-card-top.status-REALIZADA{border-left-color:var(--ok)}
+    .meeting-card-top.status-CANCELADA{border-left-color:var(--muted)}
+    .meeting-card-top.status-PROGRAMADA{border-left-color:var(--blue)}
+    .meeting-card-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;line-height:1.35}
+    .meeting-card-meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+    .meeting-card-meta svg{flex-shrink:0;color:var(--muted)}
+    .meeting-progress{margin:8px 0 4px}
+    .meeting-progress-label{font-size:11px;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between}
+    .meeting-progress-bar{height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+    .meeting-progress-fill{height:100%;border-radius:3px;background:var(--ok);transition:width .3s}
+    .meeting-card-footer{padding:10px 16px;border-top:1px solid var(--border);background:#fafafa;display:flex;gap:8px;flex-wrap:wrap}
+    /* Badge status reunión */
+    .badge-programada{background:#dbeafe;color:#1e40af}
+    .badge-realizada{background:#dcfce7;color:#15803d}
+    .badge-cancelada{background:#f1f5f9;color:#64748b}
+    /* Tabla de asistencia en modal */
+    .attendance-table{width:100%;border-collapse:collapse;font-size:13px}
+    .attendance-table th{background:#f8fafc;color:#475569;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+    .attendance-table td{padding:8px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+    .attendance-table tr:last-child td{border-bottom:none}
+    .attendance-table tr:hover td{background:#fafbff}
+    .present-toggle{display:flex;gap:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+    .present-btn{padding:4px 10px;border:none;background:#f8fafc;cursor:pointer;font-size:11px;font-weight:700;transition:all .12s;font-family:inherit}
+    .present-btn.yes{color:#fff;background:var(--ok)}
+    .present-btn.no{color:#fff;background:var(--err)}
+    .present-btn:not(.yes):not(.no):hover{background:#e2e8f0}
+    .attendance-add-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;padding:12px 0 0;border-top:1px dashed var(--border);margin-top:8px}
+    @media(max-width:560px){.attendance-add-row{grid-template-columns:1fr}}
+    .attendance-stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0 0;margin-top:8px;border-top:1px solid var(--border)}
+    .att-stat{text-align:center;min-width:60px}
+    .att-stat-value{font-size:22px;font-weight:800;line-height:1}
+    .att-stat-label{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+    .att-stat.present .att-stat-value{color:var(--ok)}
+    .att-stat.absent .att-stat-value{color:var(--err)}
+    .att-stat.total .att-stat-value{color:var(--navy)}
+    /* ── Task status colors ── */
+    .badge-task-pendiente{background:#fef3c7;color:#92400e}
+    .badge-task-en-progreso{background:#dbeafe;color:#1e40af}
+    .badge-task-completada{background:#dcfce7;color:#15803d}
+    .badge-task-cancelada{background:#f1f5f9;color:#64748b}
+    .badge-prio-alta{background:#fee2e2;color:#b91c1c}
+    .badge-prio-media{background:#fef3c7;color:#92400e}
+    .badge-prio-baja{background:#f0fdf4;color:#15803d}
+    /* ── Due date alert ── */
+    .due-overdue{color:var(--err);font-weight:700}
+    .due-today{color:var(--gold);font-weight:700}
+    .due-soon{color:#0369a1;font-weight:600}
+    /* ── Task view tabs ── */
+    .task-tabs{display:flex;gap:0;margin-bottom:14px;border-bottom:2px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .task-tab{padding:8px 18px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s;font-family:inherit;white-space:nowrap;flex-shrink:0}
+    .task-tab:hover{color:var(--navy);background:#f8fafc}
+    .task-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+    .task-view{display:none}.task-view.active{display:block}
+
+    /* ── Calendario ── */
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:var(--border);border-radius:var(--radius);overflow:hidden}
+    .cal-hdr-cell{background:#f8fafc;text-align:center;padding:8px 4px;font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.5px}
+    .cal-day{background:var(--surface);min-height:110px;padding:6px;display:flex;flex-direction:column;gap:3px;position:relative;cursor:default;transition:background .12s}
+    .cal-day:hover{background:#fafbff}
+    .cal-day.other-month{background:#f8fafc}
+    .cal-day.other-month .cal-day-num{color:#cbd5e1}
+    .cal-day.today{background:#eff6ff}
+    .cal-day.today .cal-day-num{background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;line-height:1}
+    .cal-day-num{font-size:12px;font-weight:600;color:#374151;line-height:1.8;min-width:24px;text-align:center;align-self:flex-start}
+    .cal-chip{display:block;width:100%;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:opacity .12s;border:none;text-align:left;line-height:1.6}
+    .cal-chip:hover{opacity:.8;transform:translateX(1px)}
+    .cal-chip-alta{background:#fee2e2;color:#b91c1c}
+    .cal-chip-media{background:#fef3c7;color:#92400e}
+    .cal-chip-baja{background:#dcfce7;color:#15803d}
+    .cal-chip-done{background:#f1f5f9;color:#94a3b8;text-decoration:line-through}
+    .cal-chip-cancelada{background:#f1f5f9;color:#94a3b8;opacity:.6;text-decoration:line-through}
+    .cal-more{font-size:10px;color:var(--blue);font-weight:700;padding:1px 4px;cursor:pointer}
+    .cal-more:hover{text-decoration:underline}
+    .cal-today-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);display:inline-block;margin-left:4px;vertical-align:middle}
+    .cal-stat-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+    .cal-legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:12px;color:#475569}
+    .cal-legend-item{display:flex;align-items:center;gap:5px}
+    .cal-legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+    /* Botón añadir tarea en día del calendario */
+    .cal-add-btn{display:none;position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;border:none;cursor:pointer;font-size:14px;line-height:1;align-items:center;justify-content:center;padding:0;transition:all .15s;z-index:2}
+    .cal-add-btn:hover{background:#1e40af;transform:scale(1.15)}
+    .cal-day{position:relative}
+    .cal-day:hover .cal-add-btn{display:flex}
+    .cal-day.other-month .cal-add-btn{display:none!important}
+    /* Calendario responsive */
+    @media(max-width:640px){
+      .cal-day{min-height:58px;padding:3px 2px}
+      .cal-hdr-cell{padding:5px 1px;font-size:9px;letter-spacing:0}
+      .cal-chip{font-size:9px;padding:1px 3px;line-height:1.4}
+      .cal-day-num{font-size:11px;min-width:20px}
+      .cal-day.today .cal-day-num{width:20px;height:20px;font-size:11px}
+    }
+
+    /* ── Toast notifications ── */
+    .toast-container{position:fixed;top:70px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none;width:360px;max-width:calc(100vw - 40px)}
+    .toast{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px 14px 18px 18px;box-shadow:var(--shadow-lg);pointer-events:all;animation:toastIn .25s ease;position:relative;overflow:hidden}
+    .toast::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:var(--radius) 0 0 var(--radius)}
+    .toast-success::before{background:var(--ok)}
+    .toast-error::before{background:var(--err)}
+    .toast-info::before{background:var(--blue)}
+    .toast-warn::before{background:var(--gold)}
+    .toast-icon{flex-shrink:0;margin-top:1px}
+    .toast-success .toast-icon{color:var(--ok)}
+    .toast-error .toast-icon{color:var(--err)}
+    .toast-info .toast-icon{color:var(--blue)}
+    .toast-warn .toast-icon{color:var(--gold)}
+    .toast-content{flex:1;min-width:0}
+    .toast-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+    .toast-msg{font-size:12px;color:var(--muted);line-height:1.5;word-break:break-word}
+    .toast-close{flex-shrink:0;background:none;border:none;cursor:pointer;padding:2px;color:var(--muted);border-radius:4px;display:flex;align-items:center;transition:all .12s}
+    .toast-close:hover{background:#f1f5f9;color:var(--text)}
+    .toast-bar{position:absolute;bottom:0;left:4px;right:0;height:3px;background:var(--border)}
+    .toast-bar-fill{height:100%;transition:width linear}
+    .toast-success .toast-bar-fill{background:var(--ok)}
+    .toast-error .toast-bar-fill{background:var(--err)}
+    .toast-info .toast-bar-fill{background:var(--blue)}
+    .toast-warn .toast-bar-fill{background:var(--gold)}
+    @keyframes toastIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes toastOut{to{opacity:0;transform:translateX(28px)}}
+
+    /* ── Confirm dialog ── */
+    .confirm-overlay{display:none;position:fixed;inset:0;background:rgba(15,37,87,.55);z-index:8000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
+    .confirm-box{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:min(440px,100%);animation:cfmIn .2s ease;overflow:hidden}
+    .confirm-hdr{padding:22px 24px 14px;display:flex;align-items:flex-start;gap:14px}
+    .confirm-icon{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .confirm-icon-warn{background:#fef3c7;color:var(--gold)}
+    .confirm-icon-danger{background:#fee2e2;color:var(--err)}
+    .confirm-icon-info{background:var(--blue-light);color:var(--blue)}
+    .confirm-text{flex:1}
+    .confirm-title{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:6px}
+    .confirm-msg{font-size:13px;color:#475569;line-height:1.6}
+    .confirm-ftr{padding:14px 24px 20px;display:flex;justify-content:flex-end;gap:10px}
+    @keyframes cfmIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ TOPBAR ═══════════════ -->
+<header class="topbar">
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="topbar-brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Campamento 2026
+  </div>
+  <div class="topbar-divider"></div>
+  <span class="topbar-user" id="whoami">—</span>
+  <div class="topbar-spacer"></div>
+  <button class="btn btn-ghost-white btn-sm" id="logoutBtn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    <span class="btn-logout-text">Cerrar sesión</span>
+  </button>
+</header>
+
+<!-- ═══════════════ LAYOUT ═══════════════ -->
+<!-- Overlay para cerrar sidebar en mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Módulos</div>
+    <button class="sidebar-item active" data-panel="overview">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Resumen general
+    </button>
+    <button class="sidebar-item" data-panel="users">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Usuarios
+    </button>
+    <button class="sidebar-item" data-panel="commissions">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg>
+      Comisiones
+    </button>
+    <button class="sidebar-item" data-panel="finance">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Finanzas
+    </button>
+    <button class="sidebar-item" data-panel="registrations">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Inscripciones
+    </button>
+    <button class="sidebar-item" data-panel="reports">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Reportes
+    </button>
+    <button class="sidebar-item" data-panel="tasks">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Tareas
+    </button>
+    <button class="sidebar-item" data-panel="calendar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Calendario
+    </button>
+    <button class="sidebar-item" data-panel="notes">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+      Notas
+    </button>
+    <button class="sidebar-item" data-panel="attendance">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="23 21 23 21"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg>
+      Asistencia
+    </button>
+  </aside>
+
+  <!-- ── Main Content ── -->
+  <main class="main">
+
+    <!-- ══ RESUMEN ══ -->
+    <section class="panel active" id="panel-overview">
+      <div class="page-title">Resumen general</div>
+      <div class="page-sub">Vista rápida de todos los módulos del sistema</div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Consultar módulo
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <button class="btn btn-secondary btn-sm" data-load="users">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              Usuarios
+            </button>
+            <button class="btn btn-secondary btn-sm" data-load="commissions">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/></svg>
+              Comisiones
+            </button>
+            <button class="btn btn-secondary btn-sm" data-load="finance">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Finanzas
+            </button>
+            <button class="btn btn-secondary btn-sm" data-load="registrations">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Inscripciones
+            </button>
+          </div>
+          <div id="overviewStatus" class="status-bar"></div>
+          <div id="overviewOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ USUARIOS ══ -->
+    <section class="panel" id="panel-users">
+      <div class="page-title">Gestión de Usuarios</div>
+      <div class="page-sub">Administración de accesos al sistema</div>
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Nuevo usuario
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Nombre de usuario</label><input class="form-control" id="newUsername" placeholder="ej. maria.lopez" /></div>
+            <div class="form-group"><label class="form-label">Nombre completo</label><input class="form-control" id="newFullName" placeholder="Nombre y apellidos" /></div>
+            <div class="form-group"><label class="form-label">Correo electrónico</label><input class="form-control" type="email" id="newEmail" placeholder="correo@ejemplo.com" /></div>
+            <div class="form-group"><label class="form-label">Contraseña</label><input class="form-control" type="password" id="newPassword" placeholder="Mínimo 8 caracteres" /></div>
+            <div class="form-group"><label class="form-label">Rol asignado</label>
+              <select class="form-control" id="newRole">
+                <option value="ADMIN">Administrador</option>
+                <option value="TREASURER">Tesorero</option>
+                <option value="REGISTRAR" selected>Registrador</option>
+                <option value="VIEWER">Solo lectura</option>
+              </select>
+            </div>
+            <div id="usersStatus" class="status-bar" style="margin-bottom:10px"></div>
+            <button class="btn btn-primary" id="saveUserBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Crear usuario
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Usuarios registrados
+            </span>
+            <button class="btn btn-secondary btn-sm" id="loadUsersBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Actualizar
+            </button>
+          </div>
+          <div class="card-body">
+            <div id="usersOutput"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ COMISIONES ══ -->
+    <section class="panel" id="panel-commissions">
+      <div class="page-title">Gestión de Comisiones</div>
+      <div class="page-sub">Organización de equipos de trabajo y presupuestos</div>
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Nueva comisión
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Nombre de la comisión</label><input class="form-control" id="commissionName" /></div>
+            <div class="form-group"><label class="form-label">Presupuesto asignado (USD)</label><input class="form-control" type="number" step="0.01" id="commissionBudget" value="0" /></div>
+            <div class="form-group"><label class="form-label">Responsable</label><input class="form-control" id="commissionResponsible" /></div>
+            <div class="form-group"><label class="form-label">Integrantes (separados por coma)</label><input class="form-control" id="commissionMembers" /></div>
+            <div class="form-group"><label class="form-label">Descripción</label><textarea class="form-control" id="commissionDescription"></textarea></div>
+            <div id="commissionStatus" class="status-bar" style="margin-bottom:10px"></div>
+            <button class="btn btn-primary" id="saveCommissionBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Guardar comisión
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg>
+              Comisiones activas
+            </span>
+            <div class="header-actions">
+              <button class="btn btn-excel btn-sm" onclick="window.exportExcel('budgets', false, this)" title="Descargar presupuestos, ingresos y egresos por comisión">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Excel presupuestos
+              </button>
+              <button class="btn btn-secondary btn-sm" id="loadCommissionsBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Actualizar
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="commissionsOutput"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FINANZAS ══ -->
+    <section class="panel" id="panel-finance">
+      <div class="page-title">Control Financiero</div>
+      <div class="page-sub">Registro de ingresos y egresos del campamento</div>
+      <div>
+        <!-- Formulario de registro -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Registrar movimiento
+            </span>
+          </div>
+          <div class="card-body">
+            <!-- Selector Ingreso / Egreso -->
+            <div class="form-group">
+              <div class="form-label" style="margin-bottom:8px">Tipo de movimiento</div>
+              <div class="type-selector">
+                <input type="radio" class="type-option" name="movMainType" id="typeIngreso" value="INGRESO">
+                <label for="typeIngreso">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                  Ingreso
+                </label>
+                <input type="radio" class="type-option egreso" name="movMainType" id="typeEgreso" value="EGRESO">
+                <label for="typeEgreso">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                  Egreso
+                </label>
+              </div>
+            </div>
+            <!-- Categoría (subtype) -->
+            <div class="form-group" id="subtypeGroup" style="display:none">
+              <label class="form-label">Categoría</label>
+              <select class="form-control" id="movementSubtype"></select>
+            </div>
+            <!-- Campos dinámicos según categoría -->
+            <div id="dynamicFields"></div>
+            <hr class="divider">
+            <!-- Campos comunes -->
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label">Monto (USD)</label><input class="form-control" type="number" step="0.01" id="movementAmount" placeholder="0.00" /></div>
+              <div class="form-group"><label class="form-label">Fecha</label><input class="form-control" type="date" id="movementDate" /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Descripción / Concepto</label><input class="form-control" id="movementDescription" /></div>
+            <div class="form-group"><label class="form-label">Referencia / Comprobante</label><input class="form-control" id="movementReference" /></div>
+            <div id="financeStatus" class="status-bar" style="margin-bottom:10px"></div>
+            <button class="btn btn-primary" id="saveMovementBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Registrar movimiento
+            </button>
+          </div>
+        </div>
+        <!-- Historial -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Historial de movimientos
+            </span>
+            <div class="header-actions">
+              <button class="btn btn-excel btn-sm" onclick="window.exportExcel('finance', false, this)" title="Descargar ingresos y egresos">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Excel finanzas
+              </button>
+              <button class="btn btn-secondary btn-sm" id="loadFinanceBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Actualizar
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="financeOutput"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ INSCRIPCIONES ══ -->
+    <section class="panel" id="panel-registrations">
+      <div class="page-title">Gestión de Inscripciones</div>
+      <div class="page-sub">Registro y seguimiento de participantes</div>
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Nueva inscripción
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group span2"><label class="form-label">Nombre completo</label><input class="form-control" id="regFullName" /></div>
+              <div class="form-group"><label class="form-label">Edad</label><input class="form-control" type="number" id="regAge" /></div>
+              <div class="form-group"><label class="form-label">Correo electrónico</label><input class="form-control" type="email" id="regEmail" /></div>
+              <div class="form-group"><label class="form-label">Género</label><select class="form-control" id="regGender"></select></div>
+              <div class="form-group"><label class="form-label">Teléfono</label><input class="form-control" id="regPhone" /></div>
+              <div class="form-group span2"><label class="form-label">Dirección</label><input class="form-control" id="regAddress" /></div>
+              <div class="form-group"><label class="form-label">Iglesia</label><select class="form-control" id="regChurch"></select></div>
+              <div class="form-group"><label class="form-label">Otra iglesia</label><input class="form-control" id="regOtherChurch" /></div>
+              <div class="form-group"><label class="form-label">¿Cómo supo?</label><select class="form-control" id="regDiscovery"></select></div>
+              <div class="form-group"><label class="form-label">Otro origen</label><input class="form-control" id="regOtherDiscovery" /></div>
+              <div class="form-group"><label class="form-label">Talla camisa</label><select class="form-control" id="regSize"></select></div>
+              <div class="form-group"><label class="form-label">Comisión (opcional)</label><input class="form-control" id="regCommissionId" placeholder="UUID de comisión" /></div>
+              <div class="form-group"><label class="form-label">Alergias</label><input class="form-control" id="regAllergies" /></div>
+              <div class="form-group"><label class="form-label">Medicamentos</label><input class="form-control" id="regMedications" /></div>
+              <div class="form-group"><label class="form-label">Contacto emergencia</label><input class="form-control" id="regEmergencyName" /></div>
+              <div class="form-group"><label class="form-label">Teléfono emergencia</label><input class="form-control" id="regEmergencyPhone" /></div>
+              <div class="form-group span2"><div class="check-group"><input type="checkbox" id="regBringsTent" /><label for="regBringsTent">Llevará tienda de acampar</label></div></div>
+            </div>
+            <div id="registrationStatus" class="status-bar" style="margin-bottom:10px"></div>
+            <button class="btn btn-primary" id="saveRegistrationBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Guardar inscripción
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Listado de participantes
+            </span>
+            <div class="header-actions">
+              <button class="btn btn-excel btn-sm" onclick="window.exportExcel('registrations', false, this)" title="Descargar listado completo de acampantes">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Excel acampantes
+              </button>
+              <button class="btn btn-excel btn-sm" onclick="window.exportExcel('payments', false, this)" title="Descargar estado de pagos de inscripción">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Excel pagos
+              </button>
+              <button class="btn btn-secondary btn-sm" id="loadRegistrationsBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Actualizar
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="registrationsOutput"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ REPORTES ══ -->
+    <section class="panel" id="panel-reports">
+      <div class="page-title">Reportes y Estadísticas</div>
+      <div class="page-sub">Análisis detallado de acampantes, finanzas y estado de pagos</div>
+
+      <!-- Barra de carga de datos -->
+      <div class="card filter-card" style="margin-bottom:14px">
+        <div class="card-body" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px">
+          <div id="reportStatus" class="status-bar" style="flex:1;min-width:200px;margin:0;font-size:13px"></div>
+          <button class="btn btn-primary btn-sm" id="loadReportsBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Cargar / Actualizar datos
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.printReport()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimir
+          </button>
+        </div>
+      </div>
+
+      <!-- Descargas en Excel -->
+      <div class="card filter-card" style="margin-bottom:14px">
+        <div class="card-header">
+          <span class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13l3 4"/><path d="M11 13l-3 4"/><line x1="13" y1="17" x2="16" y2="17"/></svg>
+            Descargar reportes en Excel
+          </span>
+          <label class="check-group" style="margin:0" title="Usa los filtros de las pestañas Acampantes, Financiero y Estado de Pagos">
+            <input type="checkbox" id="excelUseFilters" />
+            <span style="font-size:12px;color:var(--muted)">Aplicar filtros activos</span>
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="export-grid">
+            <div class="export-item">
+              <strong>Acampantes</strong>
+              <small>Listado completo (contacto, iglesia, talla, tienda, salud, pago) + resumen por iglesia, talla, edad y tiendas.</small>
+              <button class="btn btn-excel btn-sm" onclick="window.exportExcel('registrations', 'ui', this)">Descargar</button>
+            </div>
+            <div class="export-item">
+              <strong>Ingresos y egresos</strong>
+              <small>Todos los movimientos, hojas separadas de ingresos y egresos, totales por categoría y por mes.</small>
+              <button class="btn btn-excel btn-sm" onclick="window.exportExcel('finance', 'ui', this)">Descargar</button>
+            </div>
+            <div class="export-item">
+              <strong>Presupuestos por comisión</strong>
+              <small>Presupuesto, ingresos, egresos, saldo y % ejecutado por comisión, con el detalle de sus movimientos.</small>
+              <button class="btn btn-excel btn-sm" onclick="window.exportExcel('budgets', 'ui', this)">Descargar</button>
+            </div>
+            <div class="export-item">
+              <strong>Estado de pagos</strong>
+              <small>Quién pagó, montos y fechas, pendientes de pago y resumen por iglesia.</small>
+              <button class="btn btn-excel btn-sm" onclick="window.exportExcel('payments', 'ui', this)">Descargar</button>
+            </div>
+            <div class="export-item" style="border-color:#86efac;background:#f0fdf4">
+              <strong>Reporte completo</strong>
+              <small>Un solo archivo con todas las hojas anteriores.</small>
+              <button class="btn btn-excel btn-sm" onclick="window.exportExcel('all', 'ui', this)">Descargar todo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs de reportes -->
+      <div class="report-tabs filter-card">
+        <button class="report-tab active" data-rtab="reg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Acampantes
+        </button>
+        <button class="report-tab" data-rtab="finance">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Financiero
+        </button>
+        <button class="report-tab" data-rtab="payments">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Estado de Pagos
+        </button>
+      </div>
+
+      <!-- ── Tab: Acampantes ── -->
+      <div class="report-panel active" id="rtab-reg">
+        <div class="card filter-card" style="margin-bottom:14px">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Filtros de Acampantes
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Iglesia</label>
+                <select class="form-control" id="rptChurch">
+                  <option value="">— Todas las iglesias —</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Género</label>
+                <select class="form-control" id="rptGender">
+                  <option value="">— Todos —</option>
+                  <option value="MASCULINO">Masculino</option>
+                  <option value="FEMENINO">Femenino</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Estado de inscripción</label>
+                <select class="form-control" id="rptStatus">
+                  <option value="">— Todos —</option>
+                  <option value="PENDIENTE">Pendiente</option>
+                  <option value="CONFIRMADO">Confirmado</option>
+                  <option value="CANCELADO">Cancelado</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tienda de acampar</label>
+                <select class="form-control" id="rptTent">
+                  <option value="">— Todos —</option>
+                  <option value="SI">Llevará tienda</option>
+                  <option value="NO">No llevará tienda</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Edad mínima</label>
+                <input class="form-control" type="number" id="rptAgeMin" placeholder="0" min="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Edad máxima</label>
+                <input class="form-control" type="number" id="rptAgeMax" placeholder="99" min="0" />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="applyRegReportBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Aplicar filtros
+            </button>
+            <button class="btn btn-secondary btn-sm" id="clearRegFiltersBtn" style="margin-left:6px">Limpiar</button>
+          </div>
+        </div>
+        <div id="rptRegOutput"></div>
+      </div>
+
+      <!-- ── Tab: Financiero ── -->
+      <div class="report-panel" id="rtab-finance">
+        <div class="card filter-card" style="margin-bottom:14px">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Filtros Financieros
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Categoría</label>
+                <select class="form-control" id="rptFinType">
+                  <option value="">— Todas las categorías —</option>
+                  <option value="INGRESO_INSCRIPCION">Ingreso por Inscripción</option>
+                  <option value="INGRESO_DONACION">Ingreso por Donación</option>
+                  <option value="INGRESO_OTRO">Otros Ingresos</option>
+                  <option value="EGRESO_COMISION">Egreso por Comisión</option>
+                  <option value="EGRESO_LUGAR">Egreso por Lugar</option>
+                  <option value="EGRESO_OTRO">Otros Egresos</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Fecha desde</label>
+                <input class="form-control" type="date" id="rptDateFrom" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Fecha hasta</label>
+                <input class="form-control" type="date" id="rptDateTo" />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="applyFinReportBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Aplicar filtros
+            </button>
+            <button class="btn btn-secondary btn-sm" id="clearFinFiltersBtn" style="margin-left:6px">Limpiar</button>
+          </div>
+        </div>
+        <div id="rptFinOutput"></div>
+      </div>
+
+      <!-- ── Tab: Estado de Pagos ── -->
+      <div class="report-panel" id="rtab-payments">
+        <div class="card filter-card" style="margin-bottom:14px">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Filtros de Pagos
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Estado de inscripción</label>
+                <select class="form-control" id="rptPayStatus">
+                  <option value="">— Todos —</option>
+                  <option value="PENDIENTE">Pendiente</option>
+                  <option value="CONFIRMADO">Confirmado</option>
+                  <option value="CANCELADO">Cancelado</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Estado de pago</label>
+                <select class="form-control" id="rptPaidFilter">
+                  <option value="">— Todos —</option>
+                  <option value="PAGADO">Con pago registrado</option>
+                  <option value="SIN_PAGO">Sin pago registrado</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Iglesia</label>
+                <select class="form-control" id="rptPayChurch">
+                  <option value="">— Todas —</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="applyPayReportBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Aplicar filtros
+            </button>
+            <button class="btn btn-secondary btn-sm" id="clearPayFiltersBtn" style="margin-left:6px">Limpiar</button>
+          </div>
+        </div>
+        <div id="rptPayOutput"></div>
+      </div>
+    </section>
+
+    <!-- ══ TAREAS ══ -->
+    <section class="panel" id="panel-tasks">
+      <div class="page-title">Tareas por Comisión</div>
+      <div class="page-sub">Asignación y seguimiento de tareas con fechas de entrega</div>
+
+      <div>
+
+        <!-- ── Formulario nueva tarea ── -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Nueva tarea
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label">Título de la tarea <span style="color:var(--err)">*</span></label>
+              <input class="form-control" id="taskTitle" placeholder="ej. Entregar plan de menú" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Descripción / Detalles</label>
+              <textarea class="form-control" id="taskDescription" placeholder="Detalles de la tarea…" style="min-height:64px;resize:vertical"></textarea>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Comisión responsable</label>
+                <select class="form-control" id="taskCommissionId">
+                  <option value="">— Seleccionar comisión —</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Persona asignada</label>
+                <input class="form-control" id="taskAssignedTo" placeholder="Nombre del responsable" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Fecha límite <span style="color:var(--err)">*</span></label>
+                <input class="form-control" type="date" id="taskDueDate" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Prioridad</label>
+                <select class="form-control" id="taskPriority">
+                  <option value="ALTA">Alta</option>
+                  <option value="MEDIA" selected>Media</option>
+                  <option value="BAJA">Baja</option>
+                </select>
+              </div>
+            </div>
+            <div id="taskStatus" class="status-bar" style="margin-bottom:10px"></div>
+            <button class="btn btn-primary" id="saveTaskBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Guardar tarea
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Vistas de tareas ── -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Seguimiento de tareas
+            </span>
+            <button class="btn btn-secondary btn-sm" id="loadTasksBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Actualizar
+            </button>
+          </div>
+          <div class="card-body">
+            <!-- Sub-tabs de vista -->
+            <div class="task-tabs">
+              <button class="task-tab active" data-ttab="all">Todas</button>
+              <button class="task-tab" data-ttab="pending">Pendientes</button>
+              <button class="task-tab" data-ttab="by-commission">Por comisión</button>
+            </div>
+
+            <!-- Vista: Todas -->
+            <div class="task-view active" id="ttab-all">
+              <div id="tasksAllOutput"></div>
+            </div>
+
+            <!-- Vista: Pendientes -->
+            <div class="task-view" id="ttab-pending">
+              <div id="tasksPendingOutput"></div>
+            </div>
+
+            <!-- Vista: Por comisión -->
+            <div class="task-view" id="ttab-by-commission">
+              <div class="form-group" style="margin-bottom:10px">
+                <label class="form-label">Seleccionar comisión</label>
+                <select class="form-control" id="taskFilterCommission" style="max-width:320px">
+                  <option value="">— Seleccionar —</option>
+                </select>
+              </div>
+              <div id="tasksByCommissionOutput"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ CALENDARIO ══ -->
+    <section class="panel" id="panel-calendar">
+      <div class="page-title">Calendario de Tareas y Actividades</div>
+      <div class="page-sub">Vista mensual con todas las fechas límite · Filtra por comisión o visualiza todo</div>
+
+      <!-- Barra de filtros y estadísticas -->
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-body" style="padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <label class="form-label" style="margin:0;white-space:nowrap;color:var(--navy);font-weight:700">Comisión:</label>
+          <select class="form-control" id="calCommissionFilter" style="width:auto;min-width:220px;max-width:320px">
+            <option value="">— Todas las comisiones —</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="refreshCalendarBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Actualizar
+          </button>
+          <div id="calStats" style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;align-items:center"></div>
+        </div>
+      </div>
+
+      <!-- Navegación del mes y grilla -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="calMonthTitle">—</span>
+          </span>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-secondary btn-sm" id="calPrevBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+              Anterior
+            </button>
+            <button class="btn btn-secondary btn-sm" id="calTodayBtn">Hoy</button>
+            <button class="btn btn-secondary btn-sm" id="calNextBtn">
+              Siguiente
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="card-body" style="padding:12px">
+          <div id="calendarGrid"></div>
+        </div>
+      </div>
+
+      <!-- Leyenda -->
+      <div class="card" style="margin-top:0">
+        <div class="card-body" style="padding:12px 20px">
+          <div class="cal-legend">
+            <strong style="color:var(--navy)">Leyenda:</strong>
+            <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#fee2e2;border:1px solid #fca5a5"></div> Alta prioridad</div>
+            <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#fef3c7;border:1px solid #fde68a"></div> Media prioridad</div>
+            <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#dcfce7;border:1px solid #86efac"></div> Baja prioridad</div>
+            <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#f1f5f9;border:1px solid #e2e8f0"></div> Completada / Cancelada</div>
+            <div class="cal-legend-item">
+              <div style="width:24px;height:24px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff">15</div>
+              Hoy
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══ NOTAS ══ -->
+    <section class="panel" id="panel-notes">
+      <div class="page-title">Notas por Reunión</div>
+      <div class="page-sub">Notas rápidas y recordatorios organizados por reunión programada</div>
+
+      <!-- Formulario nueva nota -->
+      <div class="card notes-form-card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Nueva nota
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-group span2">
+              <label class="form-label">Título <span style="color:var(--err)">*</span></label>
+              <input class="form-control" id="noteTitle" placeholder="Título de la nota…" />
+            </div>
+            <div class="form-group span2">
+              <label class="form-label">Contenido / Descripción</label>
+              <textarea class="form-control" id="noteContent" rows="3" placeholder="Escribe el contenido de la nota…" style="min-height:72px;resize:vertical"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Reunión programada <span style="color:var(--err)">*</span></label>
+              <input class="form-control" type="date" id="noteMeetingDate" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Color de la nota</label>
+              <div class="notes-color-row">
+                <span class="notes-color-label">Selecciona:</span>
+                <button type="button" class="color-swatch selected" data-color="#fef08a" style="background:#fef08a" title="Amarillo"></button>
+                <button type="button" class="color-swatch" data-color="#86efac" style="background:#86efac" title="Verde"></button>
+                <button type="button" class="color-swatch" data-color="#93c5fd" style="background:#93c5fd" title="Azul"></button>
+                <button type="button" class="color-swatch" data-color="#f9a8d4" style="background:#f9a8d4" title="Rosa"></button>
+                <button type="button" class="color-swatch" data-color="#c4b5fd" style="background:#c4b5fd" title="Lavanda"></button>
+                <button type="button" class="color-swatch" data-color="#fed7aa" style="background:#fed7aa" title="Naranja"></button>
+              </div>
+            </div>
+          </div>
+          <div id="noteStatus" class="status-bar" style="margin-bottom:10px"></div>
+          <button class="btn btn-primary" id="saveNoteBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Guardar nota
+          </button>
+        </div>
+      </div>
+
+      <!-- Listado de notas -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Todas las notas
+          </span>
+          <button class="btn btn-secondary btn-sm" id="loadNotesBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Actualizar
+          </button>
+        </div>
+        <div class="card-body">
+          <div id="notesOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ASISTENCIA / REUNIONES ══ -->
+    <section class="panel" id="panel-attendance">
+      <div class="page-title">Asistencia a Reuniones</div>
+      <div class="page-sub">Registro y seguimiento de asistencia a reuniones de planeación</div>
+
+      <!-- ── Lista predefinida de asistentes ── -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Lista predefinida de asistentes
+          </span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge badge-activo" id="defaultAttCount" style="display:none">0 personas</span>
+            <button class="btn btn-primary btn-sm" id="saveDefaultAttendeesBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+              Guardar lista
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size:12px;color:var(--muted);margin-bottom:14px;padding:8px 12px;background:var(--blue-light);border-radius:var(--radius);border-left:3px solid var(--blue)">
+            <strong>¿Cómo funciona?</strong> Agrega aquí a todos los miembros del equipo. Esta lista se cargará automáticamente en cada nueva reunión: solo tendrás que marcar quién estuvo presente o ausente.
+          </p>
+          <div id="defaultAttendeesTable" style="margin-bottom:14px">
+            <p style="color:var(--muted);font-size:13px;font-style:italic">Cargando…</p>
+          </div>
+          <!-- Fila de agregar -->
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;padding-top:12px;border-top:1px dashed var(--border)">
+            <div class="form-group" style="margin:0"><label class="form-label">Nombre completo <span style="color:var(--err)">*</span></label><input class="form-control" id="newDefName" placeholder="ej. María García"/></div>
+            <div class="form-group" style="margin:0"><label class="form-label">Comisión / Rol</label><input class="form-control" id="newDefComm" placeholder="ej. Comisión de Alabanza"/></div>
+            <button class="btn btn-secondary" id="addDefAttendeeBtn" style="margin-bottom:0">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Agregar
+            </button>
+          </div>
+          <div id="defaultAttendeesStatus" class="status-bar" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <!-- Formulario nueva reunión -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Nueva reunión
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-group span2">
+              <label class="form-label">Título / Tema <span style="color:var(--err)">*</span></label>
+              <input class="form-control" id="meetingTitle" placeholder="ej. Reunión de planeación general – Agosto 2026" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fecha <span style="color:var(--err)">*</span></label>
+              <input class="form-control" type="date" id="meetingDate" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Lugar</label>
+              <input class="form-control" id="meetingLocation" placeholder="ej. Salón principal, Google Meet…" />
+            </div>
+            <div class="form-group span2">
+              <label class="form-label">Agenda / Descripción</label>
+              <textarea class="form-control" id="meetingAgenda" rows="2" style="min-height:60px;resize:vertical" placeholder="Temas a tratar…"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estado</label>
+              <select class="form-control" id="meetingStatus">
+                <option value="PROGRAMADA">Programada</option>
+                <option value="REALIZADA">Realizada</option>
+                <option value="CANCELADA">Cancelada</option>
+              </select>
+            </div>
+          </div>
+          <div id="meetingFormStatus" class="status-bar" style="margin-bottom:10px"></div>
+          <button class="btn btn-primary" id="saveMeetingBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Crear reunión
+          </button>
+        </div>
+      </div>
+
+      <!-- Listado de reuniones -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Reuniones registradas
+          </span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <select class="form-control" id="meetingFilterStatus" style="width:auto;font-size:12px;padding:4px 8px;height:30px">
+              <option value="">Todos los estados</option>
+              <option value="PROGRAMADA">Programadas</option>
+              <option value="REALIZADA">Realizadas</option>
+              <option value="CANCELADA">Canceladas</option>
+            </select>
+            <select class="form-control" id="meetingSortOrder" style="width:auto;font-size:12px;padding:4px 8px;height:30px">
+              <option value="desc">Más recientes primero</option>
+              <option value="asc">Más antiguas primero</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" id="loadMeetingsBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Actualizar
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="meetingsOutput"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ═══════════════ TOASTS ═══════════════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════ CONFIRM DIALOG ═══════════════ -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-hdr">
+      <div class="confirm-icon confirm-icon-warn" id="confirmIcon"></div>
+      <div class="confirm-text">
+        <div class="confirm-title" id="confirmTitle">¿Confirmar acción?</div>
+        <div class="confirm-msg" id="confirmMessage"></div>
+      </div>
+    </div>
+    <div class="confirm-ftr">
+      <button class="btn btn-secondary" onclick="window.confirmCancel()">Cancelar</button>
+      <button class="btn btn-primary" id="confirmOkBtn" onclick="window.confirmOk()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MODAL ═══════════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Editar registro</h3>
+      <button class="btn-icon" onclick="window.closeModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr">
+      <button class="btn btn-primary" id="modalSaveBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Guardar cambios
+      </button>
+      <button class="btn btn-secondary" onclick="window.closeModal()">Cancelar</button>
+      <div id="modalStatus" class="status-bar" style="margin-left:auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TASK BRIEFING ═══════════════ -->
+<!-- Botón flotante de resumen de tareas -->
+<button class="briefing-btn" id="briefingBtn" title="Resumen de tareas" style="position:relative">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+  <span class="briefing-badge" id="briefingBadge">0</span>
+</button>
+
+<!-- Panel de resumen de tareas -->
+<div class="briefing-panel" id="briefingPanel">
+  <div class="briefing-hdr">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <h4>Resumen de tareas</h4>
+    <button class="btn-icon" onclick="document.getElementById('briefingPanel').classList.remove('open')" style="color:#fff">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="briefing-body" id="briefingBody">
+    <p style="padding:16px;color:var(--muted);font-size:13px">Cargando tareas…</p>
+  </div>
+</div>
+
+<script>
+// ── Mobile sidebar toggle ──
+(function(){
+  const toggle   = document.getElementById('menuToggle');
+  const sidebar  = document.querySelector('.sidebar');
+  const overlay  = document.getElementById('sidebarOverlay');
+  if(!toggle || !sidebar || !overlay) return;
+
+  function openSidebar(){
+    sidebar.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar(){
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  toggle.addEventListener('click', function(){
+    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+  });
+  overlay.addEventListener('click', closeSidebar);
+
+  // Cerrar al seleccionar un item del menú (en móvil)
+  sidebar.querySelectorAll('.sidebar-item').forEach(function(item){
+    item.addEventListener('click', function(){
+      if(window.innerWidth <= 1024) closeSidebar();
+    });
+  });
+})();
+</script>
+<script src="campamento-admin.js?v=20261123b"></script>
+</body>
+</html>

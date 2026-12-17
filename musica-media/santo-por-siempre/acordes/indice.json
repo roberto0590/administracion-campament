@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "G",
+  "documento": "Santo Por Siempre-Adoracion La IBI.pdf",
+  "acordesDetectados": 124,
+  "archivos": {
+    "C": "santo-por-siempre/acordes/c.pdf",
+    "Db": "santo-por-siempre/acordes/db.pdf",
+    "D": "santo-por-siempre/acordes/d.pdf",
+    "Eb": "santo-por-siempre/acordes/eb.pdf",
+    "E": "santo-por-siempre/acordes/e.pdf",
+    "F": "santo-por-siempre/acordes/f.pdf",
+    "F#": "santo-por-siempre/acordes/fs.pdf",
+    "G": "santo-por-siempre/acordes/g.pdf",
+    "Ab": "santo-por-siempre/acordes/ab.pdf",
+    "A": "santo-por-siempre/acordes/a.pdf",
+    "Bb": "santo-por-siempre/acordes/bb.pdf",
+    "B": "santo-por-siempre/acordes/b.pdf"
+  }
+}

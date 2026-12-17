@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "Bb",
+  "documento": "Lo Haras Otra Vez.pdf",
+  "acordesDetectados": 56,
+  "archivos": {
+    "C": "lo-haras-otra-vez/acordes/c.pdf",
+    "Db": "lo-haras-otra-vez/acordes/db.pdf",
+    "D": "lo-haras-otra-vez/acordes/d.pdf",
+    "Eb": "lo-haras-otra-vez/acordes/eb.pdf",
+    "E": "lo-haras-otra-vez/acordes/e.pdf",
+    "F": "lo-haras-otra-vez/acordes/f.pdf",
+    "F#": "lo-haras-otra-vez/acordes/fs.pdf",
+    "G": "lo-haras-otra-vez/acordes/g.pdf",
+    "Ab": "lo-haras-otra-vez/acordes/ab.pdf",
+    "A": "lo-haras-otra-vez/acordes/a.pdf",
+    "Bb": "lo-haras-otra-vez/acordes/bb.pdf",
+    "B": "lo-haras-otra-vez/acordes/b.pdf"
+  }
+}

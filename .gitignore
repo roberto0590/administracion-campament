@@ -1,0 +1,24 @@
+# Maven
+target/
+*.class
+# IDE
+.idea/
+*.iml
+.vscode/
+# Variables de entorno (NUNCA subir al repo)
+.env
+*.env
+!lightsail/.env.example
+# Logs
+*.log
+logs/
+# Audios de músicos (se suben al servidor con scp, no al repo)
+musica-media/**/*.mp3
+musica-media/**/*.tmp.mp3
+# OS
+.DS_Store
+Thumbs.db
+
+node_modules/
+.wwebjs_auth/
+.wwebjs_cache/

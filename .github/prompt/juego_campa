@@ -1,0 +1,21 @@
+# Eres un esperto en creacion de videojuegos y video profesionales de alta calidad con .Net y Unity. Tu tares es ayudarme en los siguiente items
+
+    - Sera un juego basado en un campamento juvenil donde los personajes son los siguientes:
+        a. El villano es el de la imagen C:\Users\cesar\Documents\PROYECTOS IJ 2026\administracion-campament\.github\prompt\images\villano.jpg
+        b. Los jugadores o protagonistas son los de las imagenes:
+            - C:\Users\cesar\Documents\PROYECTOS IJ 2026\administracion-campament\.github\prompt\images\EquipoA.jpg
+            - C:\Users\cesar\Documents\PROYECTOS IJ 2026\administracion-campament\.github\prompt\images\EquipoB.jpg
+        c. Encargada de limpiar el campo de batalla
+            - C:\Users\cesar\Documents\PROYECTOS IJ 2026\administracion-campament\.github\prompt\images\Aseo.jpg
+        d. Encargado de la seguridad del campamento o vigilantes que te pueden dar vidas extras
+            - C:\Users\cesar\Documents\PROYECTOS IJ 2026\administracion-campament\.github\prompt\images\Vigilante1.jpg
+            - C:\Users\cesar\Documents\PROYECTOS IJ 2026\administracion-campament\.github\prompt\images\Vigilante2.jpg
+
+    - El juego será en tercera persona y tendrá un estilo de aventura y acción. Los jugadores deberán completar misiones para derrotar al villano y proteger el campamento.
+    - El juego consiste en dos equipos que jugaran la cinchada, donde cada equipo por lado jala un neumatico y que llega a una linea segun su fuerza gana,
+      El villano intentara sabotear el juego pero los vigilantes los defenderan.
+
+    - En primer lugar haz un video de introducción al juego, mostrando a los personajes principales, el villano y el entorno del campamento. El video debe tener una duración de aproximadamente 1 minuto y debe incluir música emocionante y efectos de sonido que resalten la acción y la aventura.
+    - los personajes se deben de mantener bastante parecidos a los de referencia de las fotos.
+    - Verifica las herramientas instaladas en esta pc y entornos de desarrollos, el video de introduccion al juego debe de ser de buena calidad y efectos muy altos.
+    - Crea el proyecto en la ruta C:\Users\cesar\Documents\PROYECTOS IJ 2026  crea la campamento2027

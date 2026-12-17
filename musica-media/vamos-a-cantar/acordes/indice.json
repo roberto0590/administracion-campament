@@ -1,0 +1,20 @@
+{
+  "formato": "jpg",
+  "tonoDocumento": "E",
+  "documento": "VAMOS A CANTAR ACORDES.jpeg",
+  "acordesDetectados": 32,
+  "archivos": {
+    "C": "vamos-a-cantar/acordes/c.jpg",
+    "Db": "vamos-a-cantar/acordes/db.jpg",
+    "D": "vamos-a-cantar/acordes/d.jpg",
+    "Eb": "vamos-a-cantar/acordes/eb.jpg",
+    "E": "vamos-a-cantar/acordes/e.jpg",
+    "F": "vamos-a-cantar/acordes/f.jpg",
+    "F#": "vamos-a-cantar/acordes/fs.jpg",
+    "G": "vamos-a-cantar/acordes/g.jpg",
+    "Ab": "vamos-a-cantar/acordes/ab.jpg",
+    "A": "vamos-a-cantar/acordes/a.jpg",
+    "Bb": "vamos-a-cantar/acordes/bb.jpg",
+    "B": "vamos-a-cantar/acordes/b.jpg"
+  }
+}

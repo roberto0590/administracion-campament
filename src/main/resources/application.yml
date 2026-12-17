@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: administracion-campament
+
+server:
+  port: ${SERVER_PORT:8091}
+  servlet:
+    context-path: /api
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+  dynamodb:
+    endpoint: ${DYNAMODB_ENDPOINT:}
+    tables:
+      users: ${TABLE_USERS:camp-users}
+      commissions: ${TABLE_COMMISSIONS:camp-commissions}
+      finance-movements: ${TABLE_FINANCE_MOVEMENTS:camp-finance-movements}
+      registrations: ${TABLE_REGISTRATIONS:camp-registrations}
+      tasks: ${TABLE_TASKS:camp-tasks}
+      notes: ${TABLE_NOTES:camp-notes}
+      meetings: ${TABLE_MEETINGS:camp-meetings}
+  credentials:
+    access-key: ${AWS_ACCESS_KEY_ID:}
+    secret-key: ${AWS_SECRET_ACCESS_KEY:}
+
+jwt:
+  secret: ${JWT_SECRET:administracion-campamento-dev-secret-key-2026-segura}
+  expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  issuer: ${JWT_ISSUER:administracion-campament}
+
+musica:
+  # Carpeta con manifest.json y los audios (<id>/original.mp3, <id>/stems/*.mp3)
+  media-dir: ${MUSICA_MEDIA_DIR:musica-media}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+

@@ -1,0 +1,58 @@
+# ============================================================
+# Archivo: /etc/systemd/system/campamento.service
+#
+# Instalación:
+#   sudo cp campamento.service /etc/systemd/system/campamento.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable campamento
+#   sudo systemctl start campamento
+#
+# Ver logs:
+#   sudo journalctl -u campamento -f
+# ============================================================
+
+[Unit]
+Description=Campamento 2026 - Panel Administrativo
+Documentation=https://github.com/TU_USUARIO/TU_REPO
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/opt/campamento
+
+# Cargar variables de entorno desde archivo .env
+EnvironmentFile=/opt/campamento/.env
+# Audios de la sección de músicos (subir con: scp -r musica-media ec2-user@SERVIDOR:/opt/campamento/)
+Environment=MUSICA_MEDIA_DIR=/opt/campamento/musica-media
+
+# Comando de inicio
+ExecStart=/usr/bin/java \
+    -Xms256m \
+    -Xmx512m \
+    -XX:+UseG1GC \
+    -Djava.security.egd=file:/dev/./urandom \
+    -jar /opt/campamento/app.jar
+
+# Reinicio automático si falla
+Restart=always
+RestartSec=15
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+# Logs
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=campamento
+
+# Seguridad básica
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/campamento /var/log/campamento
+
+[Install]
+WantedBy=multi-user.target
+

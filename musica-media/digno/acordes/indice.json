@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "Eb",
+  "documento": "Digno Elevetion Worship.pdf",
+  "acordesDetectados": 118,
+  "archivos": {
+    "C": "digno/acordes/c.pdf",
+    "Db": "digno/acordes/db.pdf",
+    "D": "digno/acordes/d.pdf",
+    "Eb": "digno/acordes/eb.pdf",
+    "E": "digno/acordes/e.pdf",
+    "F": "digno/acordes/f.pdf",
+    "F#": "digno/acordes/fs.pdf",
+    "G": "digno/acordes/g.pdf",
+    "Ab": "digno/acordes/ab.pdf",
+    "A": "digno/acordes/a.pdf",
+    "Bb": "digno/acordes/bb.pdf",
+    "B": "digno/acordes/b.pdf"
+  }
+}

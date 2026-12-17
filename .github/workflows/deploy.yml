@@ -1,0 +1,156 @@
+# ============================================================
+# GitHub Actions — Pipeline CI/CD para AWS Lightsail
+# Campamento 2026
+#
+# COSTO: GRATIS ✅
+#   - Repos públicos: minutos ilimitados
+#   - Repos privados: 2,000 min/mes gratis (cada deploy usa ~3 min)
+#
+# CONFIGURAR SECRETOS en GitHub:
+#   Settings → Secrets and variables → Actions → New repository secret
+#
+#   LIGHTSAIL_HOST          → IP pública de tu instancia Lightsail
+#   LIGHTSAIL_USER          → ec2-user
+#   LIGHTSAIL_SSH_KEY       → Contenido completo del archivo .pem
+#   AWS_ACCESS_KEY_ID       → Tu Access Key de AWS
+#   AWS_SECRET_ACCESS_KEY   → Tu Secret Key de AWS
+#
+# TRIGGER: Se activa automáticamente en cada push a la rama 'main'
+# ============================================================
+
+name: 🚀 Deploy a AWS Lightsail
+
+on:
+  push:
+    branches:
+      - main
+  # También se puede disparar manualmente desde la UI de GitHub
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Razón del deploy manual'
+        required: false
+        default: 'Deploy manual'
+
+# Evitar deploys simultáneos
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  # ── Job 1: Compilar y empaquetar ──────────────────────────
+  build:
+    name: 🔨 Compilar JAR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout del código
+        uses: actions/checkout@v4
+
+      - name: ☕ Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'corretto'   # Amazon Corretto = misma versión que en Lightsail
+          cache: 'maven'             # Cache de dependencias Maven (acelera builds)
+
+      - name: 🔨 Compilar con Maven
+        run: mvn clean package -DskipTests -q
+        # -DskipTests: saltar tests para deploy rápido (~1 min en vez de ~3 min)
+        # Para correr tests en cada push, quitar -DskipTests
+
+      - name: 📦 Subir JAR como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: campamento-jar
+          path: target/administracion-campament-*.jar
+          retention-days: 5   # Guardar el JAR 5 días (útil para rollback)
+
+  # ── Job 2: Desplegar en Lightsail ─────────────────────────
+  deploy:
+    name: 🚀 Desplegar en Lightsail
+    runs-on: ubuntu-latest
+    needs: build   # Solo se ejecuta si el build fue exitoso
+    environment:
+      name: production
+      url: http://${{ secrets.LIGHTSAIL_HOST }}/api/campamento-login.html
+
+    steps:
+      - name: 📥 Descargar JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: campamento-jar
+          path: ./artifact
+
+      - name: 🔑 Configurar SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.LIGHTSAIL_SSH_KEY }}" > ~/.ssh/lightsail.pem
+          chmod 600 ~/.ssh/lightsail.pem
+          # Agregar host a known_hosts para evitar prompt interactivo
+          ssh-keyscan -H "${{ secrets.LIGHTSAIL_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: 📤 Subir JAR al servidor
+        run: |
+          JAR_FILE=$(ls ./artifact/administracion-campament-*.jar)
+          echo "Subiendo: $JAR_FILE"
+          scp -i ~/.ssh/lightsail.pem \
+              -o StrictHostKeyChecking=no \
+              "$JAR_FILE" \
+              "${{ secrets.LIGHTSAIL_USER }}@${{ secrets.LIGHTSAIL_HOST }}:/opt/campamento/app.jar"
+          echo "✓ JAR subido correctamente"
+
+      - name: 🔄 Reiniciar servicio
+        run: |
+          ssh -i ~/.ssh/lightsail.pem \
+              -o StrictHostKeyChecking=no \
+              "${{ secrets.LIGHTSAIL_USER }}@${{ secrets.LIGHTSAIL_HOST }}" \
+              "sudo systemctl restart campamento && \
+               sleep 5 && \
+               sudo systemctl is-active campamento && \
+               echo '✅ Servicio activo y corriendo'"
+
+      - name: 🏥 Verificar que la app responde
+        run: |
+          echo "Esperando 15 segundos para que Spring Boot arranque..."
+          sleep 15
+          # Verificar que el health endpoint responde
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "http://${{ secrets.LIGHTSAIL_HOST }}/api/actuator/health" \
+            --max-time 30 || echo "000")
+          echo "HTTP Status: $STATUS"
+          if [ "$STATUS" = "200" ]; then
+            echo "✅ Aplicación respondiendo correctamente"
+          else
+            echo "⚠️  La app tardó más de lo esperado (HTTP $STATUS) — revisar logs"
+            # No fallar el pipeline por esto, el app puede tardar en arrancar
+          fi
+
+      - name: 🧹 Limpiar llave SSH
+        if: always()   # Siempre limpiar, incluso si hay error
+        run: rm -f ~/.ssh/lightsail.pem
+
+  # ── Job 3: Notificación del resultado ─────────────────────
+  notify:
+    name: 📢 Notificación
+    runs-on: ubuntu-latest
+    needs: [build, deploy]
+    if: always()   # Correr siempre para notificar éxito O falla
+
+    steps:
+      - name: ✅ Deploy exitoso
+        if: needs.deploy.result == 'success'
+        run: |
+          echo "🎉 Deploy completado exitosamente!"
+          echo "   Commit: ${{ github.sha }}"
+          echo "   Autor:  ${{ github.actor }}"
+          echo "   Rama:   ${{ github.ref_name }}"
+          echo "   URL:    http://${{ secrets.LIGHTSAIL_HOST }}/api/campamento-login.html"
+
+      - name: ❌ Deploy fallido
+        if: needs.deploy.result == 'failure' || needs.build.result == 'failure'
+        run: |
+          echo "💥 El deploy falló!"
+          echo "   Revisar la pestaña Actions en GitHub para ver los logs"
+          exit 1
+

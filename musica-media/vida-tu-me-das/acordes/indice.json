@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "Bb",
+  "documento": "Vida tu me das - acordes.pdf",
+  "acordesDetectados": 59,
+  "archivos": {
+    "C": "vida-tu-me-das/acordes/c.pdf",
+    "Db": "vida-tu-me-das/acordes/db.pdf",
+    "D": "vida-tu-me-das/acordes/d.pdf",
+    "Eb": "vida-tu-me-das/acordes/eb.pdf",
+    "E": "vida-tu-me-das/acordes/e.pdf",
+    "F": "vida-tu-me-das/acordes/f.pdf",
+    "F#": "vida-tu-me-das/acordes/fs.pdf",
+    "G": "vida-tu-me-das/acordes/g.pdf",
+    "Ab": "vida-tu-me-das/acordes/ab.pdf",
+    "A": "vida-tu-me-das/acordes/a.pdf",
+    "Bb": "vida-tu-me-das/acordes/bb.pdf",
+    "B": "vida-tu-me-das/acordes/b.pdf"
+  }
+}

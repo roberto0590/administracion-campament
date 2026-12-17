@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "F",
+  "documento": "Quien Mas PSG Acordes.pdf",
+  "acordesDetectados": 100,
+  "archivos": {
+    "C": "quien-mas/acordes/c.pdf",
+    "Db": "quien-mas/acordes/db.pdf",
+    "D": "quien-mas/acordes/d.pdf",
+    "Eb": "quien-mas/acordes/eb.pdf",
+    "E": "quien-mas/acordes/e.pdf",
+    "F": "quien-mas/acordes/f.pdf",
+    "F#": "quien-mas/acordes/fs.pdf",
+    "G": "quien-mas/acordes/g.pdf",
+    "Ab": "quien-mas/acordes/ab.pdf",
+    "A": "quien-mas/acordes/a.pdf",
+    "Bb": "quien-mas/acordes/bb.pdf",
+    "B": "quien-mas/acordes/b.pdf"
+  }
+}

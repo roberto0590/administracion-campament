@@ -1,0 +1,25 @@
+{
+  "tonoHoja": "Eb",
+  "tonoDetectadoPerfil": "Cm",
+  "mayorRelativa": "Eb",
+  "tonoGrabacion": "Eb",
+  "semitonosVsHoja": 0,
+  "confianza": 0.109,
+  "afinacionCents": 5,
+  "duracionSeg": 378,
+  "croma": [
+    0.3541,
+    0.2851,
+    0.3751,
+    0.328,
+    0.1943,
+    0.2621,
+    0.2103,
+    0.2967,
+    0.2432,
+    0.2532,
+    0.326,
+    0.277
+  ],
+  "fecha": "2026-11-06T22:31:20.666Z"
+}

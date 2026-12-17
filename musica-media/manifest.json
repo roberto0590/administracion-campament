@@ -1,0 +1,437 @@
+{
+  "generado": "2026-11-07T01:38:42.576Z",
+  "canciones": {
+    "vamos-a-cantar": {
+      "original": "vamos-a-cantar/original.mp3",
+      "stems": {
+        "vocals": "vamos-a-cantar/stems/vocals.mp3",
+        "drums": "vamos-a-cantar/stems/drums.mp3",
+        "bass": "vamos-a-cantar/stems/bass.mp3",
+        "guitar": "vamos-a-cantar/stems/guitar.mp3",
+        "piano": "vamos-a-cantar/stems/piano.mp3",
+        "other": "vamos-a-cantar/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "jpg",
+        "tonoDocumento": "E",
+        "documento": "VAMOS A CANTAR ACORDES.jpeg",
+        "acordesDetectados": 32,
+        "archivos": {
+          "C": "vamos-a-cantar/acordes/c.jpg",
+          "Db": "vamos-a-cantar/acordes/db.jpg",
+          "D": "vamos-a-cantar/acordes/d.jpg",
+          "Eb": "vamos-a-cantar/acordes/eb.jpg",
+          "E": "vamos-a-cantar/acordes/e.jpg",
+          "F": "vamos-a-cantar/acordes/f.jpg",
+          "F#": "vamos-a-cantar/acordes/fs.jpg",
+          "G": "vamos-a-cantar/acordes/g.jpg",
+          "Ab": "vamos-a-cantar/acordes/ab.jpg",
+          "A": "vamos-a-cantar/acordes/a.jpg",
+          "Bb": "vamos-a-cantar/acordes/bb.jpg",
+          "B": "vamos-a-cantar/acordes/b.jpg"
+        }
+      },
+      "tonoGrabacion": "Eb",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": 5,
+      "duracionSeg": 237
+    },
+    "vida-tu-me-das": {
+      "original": "vida-tu-me-das/original.mp3",
+      "stems": {
+        "vocals": "vida-tu-me-das/stems/vocals.mp3",
+        "drums": "vida-tu-me-das/stems/drums.mp3",
+        "bass": "vida-tu-me-das/stems/bass.mp3",
+        "guitar": "vida-tu-me-das/stems/guitar.mp3",
+        "piano": "vida-tu-me-das/stems/piano.mp3",
+        "other": "vida-tu-me-das/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "Bb",
+        "documento": "Vida tu me das - acordes.pdf",
+        "acordesDetectados": 59,
+        "archivos": {
+          "C": "vida-tu-me-das/acordes/c.pdf",
+          "Db": "vida-tu-me-das/acordes/db.pdf",
+          "D": "vida-tu-me-das/acordes/d.pdf",
+          "Eb": "vida-tu-me-das/acordes/eb.pdf",
+          "E": "vida-tu-me-das/acordes/e.pdf",
+          "F": "vida-tu-me-das/acordes/f.pdf",
+          "F#": "vida-tu-me-das/acordes/fs.pdf",
+          "G": "vida-tu-me-das/acordes/g.pdf",
+          "Ab": "vida-tu-me-das/acordes/ab.pdf",
+          "A": "vida-tu-me-das/acordes/a.pdf",
+          "Bb": "vida-tu-me-das/acordes/bb.pdf",
+          "B": "vida-tu-me-das/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "B",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": -5,
+      "duracionSeg": 210
+    },
+    "a-jesus-seguire": {
+      "original": "a-jesus-seguire/original.mp3",
+      "stems": {
+        "vocals": "a-jesus-seguire/stems/vocals.mp3",
+        "drums": "a-jesus-seguire/stems/drums.mp3",
+        "bass": "a-jesus-seguire/stems/bass.mp3",
+        "guitar": "a-jesus-seguire/stems/guitar.mp3",
+        "piano": "a-jesus-seguire/stems/piano.mp3",
+        "other": "a-jesus-seguire/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "C",
+        "documento": "A jesus seguire acordes.pdf",
+        "acordesDetectados": 33,
+        "archivos": {
+          "C": "a-jesus-seguire/acordes/c.pdf",
+          "Db": "a-jesus-seguire/acordes/db.pdf",
+          "D": "a-jesus-seguire/acordes/d.pdf",
+          "Eb": "a-jesus-seguire/acordes/eb.pdf",
+          "E": "a-jesus-seguire/acordes/e.pdf",
+          "F": "a-jesus-seguire/acordes/f.pdf",
+          "F#": "a-jesus-seguire/acordes/fs.pdf",
+          "G": "a-jesus-seguire/acordes/g.pdf",
+          "Ab": "a-jesus-seguire/acordes/ab.pdf",
+          "A": "a-jesus-seguire/acordes/a.pdf",
+          "Bb": "a-jesus-seguire/acordes/bb.pdf",
+          "B": "a-jesus-seguire/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "C",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": 5,
+      "duracionSeg": 252
+    },
+    "dios-imparable": {
+      "original": "dios-imparable/original.mp3",
+      "stems": {
+        "vocals": "dios-imparable/stems/vocals.mp3",
+        "drums": "dios-imparable/stems/drums.mp3",
+        "bass": "dios-imparable/stems/bass.mp3",
+        "guitar": "dios-imparable/stems/guitar.mp3",
+        "piano": "dios-imparable/stems/piano.mp3",
+        "other": "dios-imparable/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "A",
+        "documento": "Dios Imparable acordes.pdf",
+        "acordesDetectados": 130,
+        "archivos": {
+          "C": "dios-imparable/acordes/c.pdf",
+          "Db": "dios-imparable/acordes/db.pdf",
+          "D": "dios-imparable/acordes/d.pdf",
+          "Eb": "dios-imparable/acordes/eb.pdf",
+          "E": "dios-imparable/acordes/e.pdf",
+          "F": "dios-imparable/acordes/f.pdf",
+          "F#": "dios-imparable/acordes/fs.pdf",
+          "G": "dios-imparable/acordes/g.pdf",
+          "Ab": "dios-imparable/acordes/ab.pdf",
+          "A": "dios-imparable/acordes/a.pdf",
+          "Bb": "dios-imparable/acordes/bb.pdf",
+          "B": "dios-imparable/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "A",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": 5,
+      "duracionSeg": 429
+    },
+    "te-bendecire": {
+      "original": "te-bendecire/original.mp3",
+      "stems": {
+        "vocals": "te-bendecire/stems/vocals.mp3",
+        "drums": "te-bendecire/stems/drums.mp3",
+        "bass": "te-bendecire/stems/bass.mp3",
+        "guitar": "te-bendecire/stems/guitar.mp3",
+        "piano": "te-bendecire/stems/piano.mp3",
+        "other": "te-bendecire/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "A",
+        "documento": "Te Bendecire-Seth Condrey.pdf",
+        "acordesDetectados": 127,
+        "archivos": {
+          "C": "te-bendecire/acordes/c.pdf",
+          "Db": "te-bendecire/acordes/db.pdf",
+          "D": "te-bendecire/acordes/d.pdf",
+          "Eb": "te-bendecire/acordes/eb.pdf",
+          "E": "te-bendecire/acordes/e.pdf",
+          "F": "te-bendecire/acordes/f.pdf",
+          "F#": "te-bendecire/acordes/fs.pdf",
+          "G": "te-bendecire/acordes/g.pdf",
+          "Ab": "te-bendecire/acordes/ab.pdf",
+          "A": "te-bendecire/acordes/a.pdf",
+          "Bb": "te-bendecire/acordes/bb.pdf",
+          "B": "te-bendecire/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "A",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": 5,
+      "duracionSeg": 279
+    },
+    "quien-mas": {
+      "original": "quien-mas/original.mp3",
+      "stems": {
+        "vocals": "quien-mas/stems/vocals.mp3",
+        "drums": "quien-mas/stems/drums.mp3",
+        "bass": "quien-mas/stems/bass.mp3",
+        "guitar": "quien-mas/stems/guitar.mp3",
+        "piano": "quien-mas/stems/piano.mp3",
+        "other": "quien-mas/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "F",
+        "documento": "Quien Mas PSG Acordes.pdf",
+        "acordesDetectados": 100,
+        "archivos": {
+          "C": "quien-mas/acordes/c.pdf",
+          "Db": "quien-mas/acordes/db.pdf",
+          "D": "quien-mas/acordes/d.pdf",
+          "Eb": "quien-mas/acordes/eb.pdf",
+          "E": "quien-mas/acordes/e.pdf",
+          "F": "quien-mas/acordes/f.pdf",
+          "F#": "quien-mas/acordes/fs.pdf",
+          "G": "quien-mas/acordes/g.pdf",
+          "Ab": "quien-mas/acordes/ab.pdf",
+          "A": "quien-mas/acordes/a.pdf",
+          "Bb": "quien-mas/acordes/bb.pdf",
+          "B": "quien-mas/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "F",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": 5,
+      "duracionSeg": 266
+    },
+    "el-gran-yo-soy": {
+      "original": "el-gran-yo-soy/original.mp3",
+      "stems": {
+        "vocals": "el-gran-yo-soy/stems/vocals.mp3",
+        "drums": "el-gran-yo-soy/stems/drums.mp3",
+        "bass": "el-gran-yo-soy/stems/bass.mp3",
+        "guitar": "el-gran-yo-soy/stems/guitar.mp3",
+        "piano": "el-gran-yo-soy/stems/piano.mp3",
+        "other": "el-gran-yo-soy/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "D",
+        "documento": "El Gran Yo Soy Omar Rodriguez.pdf",
+        "acordesDetectados": 116,
+        "archivos": {
+          "C": "el-gran-yo-soy/acordes/c.pdf",
+          "Db": "el-gran-yo-soy/acordes/db.pdf",
+          "D": "el-gran-yo-soy/acordes/d.pdf",
+          "Eb": "el-gran-yo-soy/acordes/eb.pdf",
+          "E": "el-gran-yo-soy/acordes/e.pdf",
+          "F": "el-gran-yo-soy/acordes/f.pdf",
+          "F#": "el-gran-yo-soy/acordes/fs.pdf",
+          "G": "el-gran-yo-soy/acordes/g.pdf",
+          "Ab": "el-gran-yo-soy/acordes/ab.pdf",
+          "A": "el-gran-yo-soy/acordes/a.pdf",
+          "Bb": "el-gran-yo-soy/acordes/bb.pdf",
+          "B": "el-gran-yo-soy/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "D",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": 5,
+      "duracionSeg": 524
+    },
+    "santo-por-siempre": {
+      "original": "santo-por-siempre/original.mp3",
+      "stems": {
+        "vocals": "santo-por-siempre/stems/vocals.mp3",
+        "drums": "santo-por-siempre/stems/drums.mp3",
+        "bass": "santo-por-siempre/stems/bass.mp3",
+        "guitar": "santo-por-siempre/stems/guitar.mp3",
+        "piano": "santo-por-siempre/stems/piano.mp3",
+        "other": "santo-por-siempre/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "G",
+        "documento": "Santo Por Siempre-Adoracion La IBI.pdf",
+        "acordesDetectados": 124,
+        "archivos": {
+          "C": "santo-por-siempre/acordes/c.pdf",
+          "Db": "santo-por-siempre/acordes/db.pdf",
+          "D": "santo-por-siempre/acordes/d.pdf",
+          "Eb": "santo-por-siempre/acordes/eb.pdf",
+          "E": "santo-por-siempre/acordes/e.pdf",
+          "F": "santo-por-siempre/acordes/f.pdf",
+          "F#": "santo-por-siempre/acordes/fs.pdf",
+          "G": "santo-por-siempre/acordes/g.pdf",
+          "Ab": "santo-por-siempre/acordes/ab.pdf",
+          "A": "santo-por-siempre/acordes/a.pdf",
+          "Bb": "santo-por-siempre/acordes/bb.pdf",
+          "B": "santo-por-siempre/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "G",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": 5,
+      "duracionSeg": 324
+    },
+    "por-siempre-te-alabare-vencio": {
+      "original": "por-siempre-te-alabare-vencio/original.mp3",
+      "stems": {
+        "vocals": "por-siempre-te-alabare-vencio/stems/vocals.mp3",
+        "drums": "por-siempre-te-alabare-vencio/stems/drums.mp3",
+        "bass": "por-siempre-te-alabare-vencio/stems/bass.mp3",
+        "guitar": "por-siempre-te-alabare-vencio/stems/guitar.mp3",
+        "piano": "por-siempre-te-alabare-vencio/stems/piano.mp3",
+        "other": "por-siempre-te-alabare-vencio/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "E",
+        "documento": "Por Siempre te Alabare & Vencio - Lakewood.pdf",
+        "acordesDetectados": 103,
+        "archivos": {
+          "C": "por-siempre-te-alabare-vencio/acordes/c.pdf",
+          "Db": "por-siempre-te-alabare-vencio/acordes/db.pdf",
+          "D": "por-siempre-te-alabare-vencio/acordes/d.pdf",
+          "Eb": "por-siempre-te-alabare-vencio/acordes/eb.pdf",
+          "E": "por-siempre-te-alabare-vencio/acordes/e.pdf",
+          "F": "por-siempre-te-alabare-vencio/acordes/f.pdf",
+          "F#": "por-siempre-te-alabare-vencio/acordes/fs.pdf",
+          "G": "por-siempre-te-alabare-vencio/acordes/g.pdf",
+          "Ab": "por-siempre-te-alabare-vencio/acordes/ab.pdf",
+          "A": "por-siempre-te-alabare-vencio/acordes/a.pdf",
+          "Bb": "por-siempre-te-alabare-vencio/acordes/bb.pdf",
+          "B": "por-siempre-te-alabare-vencio/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "E",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": 5,
+      "duracionSeg": 336
+    },
+    "adios-al-ayer": {
+      "original": "adios-al-ayer/original.mp3",
+      "stems": {
+        "vocals": "adios-al-ayer/stems/vocals.mp3",
+        "drums": "adios-al-ayer/stems/drums.mp3",
+        "bass": "adios-al-ayer/stems/bass.mp3",
+        "guitar": "adios-al-ayer/stems/guitar.mp3",
+        "piano": "adios-al-ayer/stems/piano.mp3",
+        "other": "adios-al-ayer/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "Ab",
+        "documento": "A dios al Ayer.pdf",
+        "acordesDetectados": 150,
+        "archivos": {
+          "C": "adios-al-ayer/acordes/c.pdf",
+          "Db": "adios-al-ayer/acordes/db.pdf",
+          "D": "adios-al-ayer/acordes/d.pdf",
+          "Eb": "adios-al-ayer/acordes/eb.pdf",
+          "E": "adios-al-ayer/acordes/e.pdf",
+          "F": "adios-al-ayer/acordes/f.pdf",
+          "F#": "adios-al-ayer/acordes/fs.pdf",
+          "G": "adios-al-ayer/acordes/g.pdf",
+          "Ab": "adios-al-ayer/acordes/ab.pdf",
+          "A": "adios-al-ayer/acordes/a.pdf",
+          "Bb": "adios-al-ayer/acordes/bb.pdf",
+          "B": "adios-al-ayer/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "Ab",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": 5,
+      "duracionSeg": 297
+    },
+    "lo-haras-otra-vez": {
+      "original": "lo-haras-otra-vez/original.mp3",
+      "stems": {
+        "vocals": "lo-haras-otra-vez/stems/vocals.mp3",
+        "drums": "lo-haras-otra-vez/stems/drums.mp3",
+        "bass": "lo-haras-otra-vez/stems/bass.mp3",
+        "guitar": "lo-haras-otra-vez/stems/guitar.mp3",
+        "piano": "lo-haras-otra-vez/stems/piano.mp3",
+        "other": "lo-haras-otra-vez/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "Bb",
+        "documento": "Lo Haras Otra Vez.pdf",
+        "acordesDetectados": 56,
+        "archivos": {
+          "C": "lo-haras-otra-vez/acordes/c.pdf",
+          "Db": "lo-haras-otra-vez/acordes/db.pdf",
+          "D": "lo-haras-otra-vez/acordes/d.pdf",
+          "Eb": "lo-haras-otra-vez/acordes/eb.pdf",
+          "E": "lo-haras-otra-vez/acordes/e.pdf",
+          "F": "lo-haras-otra-vez/acordes/f.pdf",
+          "F#": "lo-haras-otra-vez/acordes/fs.pdf",
+          "G": "lo-haras-otra-vez/acordes/g.pdf",
+          "Ab": "lo-haras-otra-vez/acordes/ab.pdf",
+          "A": "lo-haras-otra-vez/acordes/a.pdf",
+          "Bb": "lo-haras-otra-vez/acordes/bb.pdf",
+          "B": "lo-haras-otra-vez/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "A",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": -5,
+      "duracionSeg": 411
+    },
+    "digno": {
+      "original": "digno/original.mp3",
+      "stems": {
+        "vocals": "digno/stems/vocals.mp3",
+        "drums": "digno/stems/drums.mp3",
+        "bass": "digno/stems/bass.mp3",
+        "guitar": "digno/stems/guitar.mp3",
+        "piano": "digno/stems/piano.mp3",
+        "other": "digno/stems/other.mp3"
+      },
+      "acordes": {
+        "formato": "pdf",
+        "tonoDocumento": "Eb",
+        "documento": "Digno Elevetion Worship.pdf",
+        "acordesDetectados": 118,
+        "archivos": {
+          "C": "digno/acordes/c.pdf",
+          "Db": "digno/acordes/db.pdf",
+          "D": "digno/acordes/d.pdf",
+          "Eb": "digno/acordes/eb.pdf",
+          "E": "digno/acordes/e.pdf",
+          "F": "digno/acordes/f.pdf",
+          "F#": "digno/acordes/fs.pdf",
+          "G": "digno/acordes/g.pdf",
+          "Ab": "digno/acordes/ab.pdf",
+          "A": "digno/acordes/a.pdf",
+          "Bb": "digno/acordes/bb.pdf",
+          "B": "digno/acordes/b.pdf"
+        }
+      },
+      "tonoGrabacion": "Eb",
+      "semitonosVsHoja": 0,
+      "verificacion": "coincide",
+      "afinacionCents": 5,
+      "duracionSeg": 378
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "Ab",
+  "documento": "A dios al Ayer.pdf",
+  "acordesDetectados": 150,
+  "archivos": {
+    "C": "adios-al-ayer/acordes/c.pdf",
+    "Db": "adios-al-ayer/acordes/db.pdf",
+    "D": "adios-al-ayer/acordes/d.pdf",
+    "Eb": "adios-al-ayer/acordes/eb.pdf",
+    "E": "adios-al-ayer/acordes/e.pdf",
+    "F": "adios-al-ayer/acordes/f.pdf",
+    "F#": "adios-al-ayer/acordes/fs.pdf",
+    "G": "adios-al-ayer/acordes/g.pdf",
+    "Ab": "adios-al-ayer/acordes/ab.pdf",
+    "A": "adios-al-ayer/acordes/a.pdf",
+    "Bb": "adios-al-ayer/acordes/bb.pdf",
+    "B": "adios-al-ayer/acordes/b.pdf"
+  }
+}

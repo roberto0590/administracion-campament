@@ -1,0 +1,25 @@
+{
+  "tonoHoja": "C",
+  "tonoDetectadoPerfil": "G",
+  "mayorRelativa": "G",
+  "tonoGrabacion": "G",
+  "semitonosVsHoja": -5,
+  "confianza": 0.093,
+  "afinacionCents": 5,
+  "duracionSeg": 252,
+  "croma": [
+    0.3449,
+    0.3257,
+    0.3792,
+    0.2893,
+    0.2202,
+    0.2253,
+    0.2319,
+    0.2728,
+    0.2519,
+    0.2779,
+    0.2739,
+    0.3229
+  ],
+  "fecha": "2026-11-07T00:46:29.698Z"
+}

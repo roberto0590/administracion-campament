@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "A",
+  "documento": "Te Bendecire-Seth Condrey.pdf",
+  "acordesDetectados": 127,
+  "archivos": {
+    "C": "te-bendecire/acordes/c.pdf",
+    "Db": "te-bendecire/acordes/db.pdf",
+    "D": "te-bendecire/acordes/d.pdf",
+    "Eb": "te-bendecire/acordes/eb.pdf",
+    "E": "te-bendecire/acordes/e.pdf",
+    "F": "te-bendecire/acordes/f.pdf",
+    "F#": "te-bendecire/acordes/fs.pdf",
+    "G": "te-bendecire/acordes/g.pdf",
+    "Ab": "te-bendecire/acordes/ab.pdf",
+    "A": "te-bendecire/acordes/a.pdf",
+    "Bb": "te-bendecire/acordes/bb.pdf",
+    "B": "te-bendecire/acordes/b.pdf"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "C",
+  "documento": "A jesus seguire acordes.pdf",
+  "acordesDetectados": 33,
+  "archivos": {
+    "C": "a-jesus-seguire/acordes/c.pdf",
+    "Db": "a-jesus-seguire/acordes/db.pdf",
+    "D": "a-jesus-seguire/acordes/d.pdf",
+    "Eb": "a-jesus-seguire/acordes/eb.pdf",
+    "E": "a-jesus-seguire/acordes/e.pdf",
+    "F": "a-jesus-seguire/acordes/f.pdf",
+    "F#": "a-jesus-seguire/acordes/fs.pdf",
+    "G": "a-jesus-seguire/acordes/g.pdf",
+    "Ab": "a-jesus-seguire/acordes/ab.pdf",
+    "A": "a-jesus-seguire/acordes/a.pdf",
+    "Bb": "a-jesus-seguire/acordes/bb.pdf",
+    "B": "a-jesus-seguire/acordes/b.pdf"
+  }
+}

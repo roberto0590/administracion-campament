@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "D",
+  "documento": "El Gran Yo Soy Omar Rodriguez.pdf",
+  "acordesDetectados": 116,
+  "archivos": {
+    "C": "el-gran-yo-soy/acordes/c.pdf",
+    "Db": "el-gran-yo-soy/acordes/db.pdf",
+    "D": "el-gran-yo-soy/acordes/d.pdf",
+    "Eb": "el-gran-yo-soy/acordes/eb.pdf",
+    "E": "el-gran-yo-soy/acordes/e.pdf",
+    "F": "el-gran-yo-soy/acordes/f.pdf",
+    "F#": "el-gran-yo-soy/acordes/fs.pdf",
+    "G": "el-gran-yo-soy/acordes/g.pdf",
+    "Ab": "el-gran-yo-soy/acordes/ab.pdf",
+    "A": "el-gran-yo-soy/acordes/a.pdf",
+    "Bb": "el-gran-yo-soy/acordes/bb.pdf",
+    "B": "el-gran-yo-soy/acordes/b.pdf"
+  }
+}

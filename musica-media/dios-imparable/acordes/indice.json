@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "A",
+  "documento": "Dios Imparable acordes.pdf",
+  "acordesDetectados": 130,
+  "archivos": {
+    "C": "dios-imparable/acordes/c.pdf",
+    "Db": "dios-imparable/acordes/db.pdf",
+    "D": "dios-imparable/acordes/d.pdf",
+    "Eb": "dios-imparable/acordes/eb.pdf",
+    "E": "dios-imparable/acordes/e.pdf",
+    "F": "dios-imparable/acordes/f.pdf",
+    "F#": "dios-imparable/acordes/fs.pdf",
+    "G": "dios-imparable/acordes/g.pdf",
+    "Ab": "dios-imparable/acordes/ab.pdf",
+    "A": "dios-imparable/acordes/a.pdf",
+    "Bb": "dios-imparable/acordes/bb.pdf",
+    "B": "dios-imparable/acordes/b.pdf"
+  }
+}

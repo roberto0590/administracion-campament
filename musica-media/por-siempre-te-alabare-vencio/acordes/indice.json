@@ -1,0 +1,20 @@
+{
+  "formato": "pdf",
+  "tonoDocumento": "E",
+  "documento": "Por Siempre te Alabare & Vencio - Lakewood.pdf",
+  "acordesDetectados": 103,
+  "archivos": {
+    "C": "por-siempre-te-alabare-vencio/acordes/c.pdf",
+    "Db": "por-siempre-te-alabare-vencio/acordes/db.pdf",
+    "D": "por-siempre-te-alabare-vencio/acordes/d.pdf",
+    "Eb": "por-siempre-te-alabare-vencio/acordes/eb.pdf",
+    "E": "por-siempre-te-alabare-vencio/acordes/e.pdf",
+    "F": "por-siempre-te-alabare-vencio/acordes/f.pdf",
+    "F#": "por-siempre-te-alabare-vencio/acordes/fs.pdf",
+    "G": "por-siempre-te-alabare-vencio/acordes/g.pdf",
+    "Ab": "por-siempre-te-alabare-vencio/acordes/ab.pdf",
+    "A": "por-siempre-te-alabare-vencio/acordes/a.pdf",
+    "Bb": "por-siempre-te-alabare-vencio/acordes/bb.pdf",
+    "B": "por-siempre-te-alabare-vencio/acordes/b.pdf"
+  }
+}

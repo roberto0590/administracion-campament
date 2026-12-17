@@ -1,0 +1,642 @@
+{
+  "version": 1,
+  "formato": "Acordes en línea estilo ChordPro: [Acorde]sílaba. Líneas sólo con acordes = compases instrumentales.",
+  "servicios": [
+    { "id": "viernes-manana", "nombre": "Viernes · Mañana", "carpeta": "VIERNES MAÑANA" },
+    { "id": "viernes-noche", "nombre": "Viernes · Noche", "carpeta": "VIERNES NOCHE" },
+    { "id": "sabado-manana", "nombre": "Sábado · Mañana", "carpeta": "SABADO MAÑANA" }
+  ],
+  "canciones": [
+    {
+      "id": "vamos-a-cantar",
+      "titulo": "Vamos a Cantar",
+      "artista": "En Espíritu y En Verdad",
+      "tono": "Eb",
+      "tonoHojaOriginal": "E",
+      "tonoVerificado": "La escala de Eb explica mejor el audio (+5.7%)",
+      "bpm": 145,
+      "compas": "4/4",
+      "servicios": ["viernes-manana"],
+      "youtube": "https://www.youtube.com/watch?v=YZOcxolb5z8",
+      "fuente": "VIERNES MAÑANA/VAMOS A CANTAR ACORDES.jpeg",
+      "orden": "Intro · Coro · Verso · Coro · Verso · Coro · Instrumental · Coro · Coro · Final",
+      "secciones": [
+        { "nombre": "Intro", "nota": "Pads, órgano y guitarra eléctrica", "lineas": ["| [Eb5] | [Eb5] |"] },
+        { "nombre": "Coro", "nota": "Entra bajo y bombo", "lineas": [
+          "[Eb5]Vamos a cantar con la música del cielo, [Cm7]vamos a cantar alegres porque escuchas",
+          "Cuando [Bbsus]cantamos, pa[Ab2]ra exaltar [Eb5]tu nombre"
+        ] },
+        { "nombre": "Verso", "nota": "Batería y bajo continúan", "lineas": [
+          "[Eb5]Amamos todo de ti, cielo y tierra te adoran, [Cm7]los reinos se rinden",
+          "[Ab2]Hijo de Dios, eres por quien, eres por quien vivimos [Eb5]hoy",
+          "[Eb5]Eres quien nos liberta, eres la luz, [Cm7]como fuego ardiente",
+          "[Ab2]Hijo de Dios, eres por quien, tú eres por quien vivimos [Eb5]hoy"
+        ] },
+        { "nombre": "Coro", "nota": "Toda la banda (rockin'). Sostener 4 compases al final", "lineas": [
+          "[Eb5]Vamos a cantar con la música del cielo, [Cm7]vamos a cantar alegres porque escuchas",
+          "Cuando [Bbsus]cantamos, pa[Ab2]ra exaltar [Eb5]tu nombre"
+        ] },
+        { "nombre": "Instrumental", "lineas": ["| [Eb5] | [Eb/Db] | [Cm7] | [Ab2] |"] },
+        { "nombre": "Coro", "nota": "Dinámica baja, luego dinámica alta", "lineas": [
+          "[Eb5]Vamos a cantar con la música del cielo, [Cm7]vamos a cantar alegres porque escuchas",
+          "Cuando [Bbsus]cantamos, pa[Ab2]ra exaltar [Eb5]tu nombre"
+        ] },
+        { "nombre": "Final", "nota": "6 compases", "lineas": ["| [Eb5] | [Eb5] | [Eb5] |"] }
+      ]
+    },
+    {
+      "id": "vida-tu-me-das",
+      "titulo": "Vida Tú Me Das",
+      "artista": "Hillsong Young & Free",
+      "tono": "B",
+      "tonoHojaOriginal": "Bb",
+      "tonoVerificado": "La escala de B explica mejor el audio (+3.3%)",
+      "bpm": null,
+      "compas": "4/4",
+      "servicios": ["viernes-manana"],
+      "youtube": "https://www.youtube.com/watch?v=QSchFaoTipk",
+      "fuente": "VIERNES MAÑANA/Vida tu me das - acordes.pdf",
+      "orden": "Intro · V1 · V2 · PC · Rf · C · V3 · PC · Rf · C · It · PC · Rf · C",
+      "secciones": [
+        { "nombre": "Intro", "nota": "x2", "lineas": ["| [E] | [F#] | [G#m] | [B/D#] |"] },
+        { "nombre": "Verso 1", "lineas": [
+          "[E]Me despierto con un [F#]motivo",
+          "[G#m]Caminar junto a [B/D#]ti",
+          "He decidido [E]vi[F#]vir",
+          "Mi vida con[G#m]ti[B/D#]go"
+        ] },
+        { "nombre": "Verso 2", "lineas": [
+          "[E]Me levantas con nuevas [F#]fuerzas",
+          "[G#m]Y me das liber[B/D#]tad",
+          "Soy joven por [E]siempre [F#]en ti",
+          "Tú eres mi [G#m]fuen[B/D#]te"
+        ] },
+        { "nombre": "Pre-coro", "lineas": [
+          "[E]Como el sol bri[F#]llando en majestad",
+          "[G#m]En color trans[B/D#]formó la oscuridad",
+          "[E]Nuevo soy, en[F#]contré mi identi[G#m]dad"
+        ] },
+        { "nombre": "Refrán", "lineas": [
+          "[B/D#]Vida tú me [E]das [F#] [G#m]",
+          "[B/D#]Vida tú me [E]das [F#] [G#m]"
+        ] },
+        { "nombre": "Coro", "nota": "E al final", "lineas": [
+          "Tu amor me [E]lleva mucho más [F#]allá",
+          "De lo que [G#m]yo puedo imagi[B/D#]nar",
+          "A tu [E]libertad yo puedo en[F#]trar",
+          "Eres [G#m]todo lo que quiero y [B/D#]más"
+        ] },
+        { "nombre": "Verso 3", "lineas": [
+          "[E]Tú me guías en cada [F#]paso",
+          "[G#m]Suficiente es tu a[B/D#]mor",
+          "No existe me[E]jor deci[F#]sión",
+          "Que darte mi [G#m]vida, Se[B/D#]ñor"
+        ] },
+        { "nombre": "Interludio", "lineas": ["| [E] | [F#] | [G#m] | [B/D#] |", "| [E] | [F#] | [G#m] | [B/D#] |"] }
+      ]
+    },
+    {
+      "id": "a-jesus-seguire",
+      "titulo": "A Jesús Seguiré",
+      "artista": "Lakewood (Look To The Son en español)",
+      "tono": "C",
+      "bpm": null,
+      "compas": "4/4",
+      "servicios": ["viernes-manana", "viernes-noche"],
+      "youtube": "https://www.youtube.com/watch?v=uZZDeiZ-zQM",
+      "fuente": "VIERNES MAÑANA/A jesus seguire acordes.pdf",
+      "orden": "Intro · V1 · PC · C · It · V2 · PC · C · It x2 · PC · C · It x2",
+      "secciones": [
+        { "nombre": "Intro", "lineas": ["| [F] | [C] | [G] | % |"] },
+        { "nombre": "Verso 1", "lineas": [
+          "Tu [F]Reino, la [C]oscuridad ven[G]ció",
+          "Llenas de [F]color todo el [C]mundo con tu salva[G]ción",
+          "[F]Traes li[C]bertad a este lu[G]gar",
+          "Con tu res[F]plandor las ti[C]nieblas se disipa[G]rán"
+        ] },
+        { "nombre": "Pre-coro", "lineas": [
+          "Su trono [F]Él de[C]jó",
+          "Su amor me al[G]canzó",
+          "El in[F]finito [C]Dios",
+          "Mi Salva[G]dor"
+        ] },
+        { "nombre": "Coro", "lineas": [
+          "A Jesús se[F]guiré",
+          "[C]Pongo en Él mi mi[G]rada",
+          "Veo su gran a[F]mor",
+          "[C]Canto sus ala[G]banzas",
+          "A Jesús seguiré"
+        ] },
+        { "nombre": "Interludio", "lineas": ["| [F] | [C] | [G] | % |"] },
+        { "nombre": "Verso 2", "lineas": [
+          "Tu [F]Reino, en la [C]tierra se ve[G]rá",
+          "Con tu espe[F]ranza, la cre[C]ación alumbra[G]rás",
+          "Para [F]siempre [C]vives en mi cora[G]zón",
+          "Ya no hay te[F]mor, vida en[C]cuentro en tu perfecto a[G]mor"
+        ] }
+      ]
+    },
+    {
+      "id": "dios-imparable",
+      "titulo": "Dios Imparable",
+      "artista": "Marcos Witt",
+      "tono": "A",
+      "bpm": 82,
+      "compas": "6/8",
+      "servicios": ["viernes-manana"],
+      "youtube": "https://www.youtube.com/watch?v=iOCCVPepUb8",
+      "fuente": "VIERNES MAÑANA/Dios Imparable acordes.pdf",
+      "orden": "Intro · V1 · V2 · Pr · C1 · C2 · Rf · It · It · V1 · Pr · C1 · C2 · Rf · In · In · P · P · Vp · C1 · C2 · Rf x3 · In x3",
+      "secciones": [
+        { "nombre": "Intro", "nota": "Entra banda", "lineas": ["| [A/C#] | [D] | [F#m9] | [E] |", "| [A/C#] | [D] | [F#m9] | [E] |"] },
+        { "nombre": "Verso 1", "nota": "Solo piano", "lineas": [
+          "[A/C#]Eres alabado, [D]eres [F#m7]",
+          "Exal[E]ta[D/F#]a[E/G#]do [D]",
+          "[A/C#]Tu nombre levan[D]tamos",
+          "[F#m7]Aleluya, ale[E]luya"
+        ] },
+        { "nombre": "Verso 2", "nota": "Banda entra suavemente", "lineas": [
+          "[A/C#]Eres adorado, [D]te glo[F#m7]rificamos",
+          "[A/C#]Tu nombre levan[D]tamos",
+          "[F#m7]Aleluya, ale[E]luya"
+        ] },
+        { "nombre": "Pre-coro", "nota": "Aumentar intensidad suavemente al coro", "lineas": [
+          "A una [D]so[E]la [F#m7]voz",
+          "Nos u[D]ni[E]mos, [F#m7]Dios",
+          "Te can[D]ta[E]mos, [F#m7]Dios, en adora[E]ción"
+        ] },
+        { "nombre": "Coro 1", "lineas": [
+          "Dios im[D]parable, Dios de impo[E]sibles",
+          "Ini[A]gualable [E/G#]eres inven[F#m7]cible",
+          "Dios im[D]parable, Dios de impo[E]sibles",
+          "Ini[A]gualable [E/G#]eres inven[F#m7]cible"
+        ] },
+        { "nombre": "Coro 2", "lineas": [
+          "No tengo te[D]mor en mi cora[E]zón",
+          "Tú tienes el con[F#m7]trol",
+          "No tengo te[D]mor en mi cora[E]zón",
+          "Tú tienes el con[F#m7]trol"
+        ] },
+        { "nombre": "Refrán", "lineas": [
+          "No me falta [Bm7]nada si te [E]tengo a [F#m7]ti",
+          "No me falta [Bm7]nada si te [E]tengo a ti"
+        ] },
+        { "nombre": "Interludio", "lineas": ["| [A/C#] | [D] | [F#m9] | [E] |"] },
+        { "nombre": "Instrumental", "nota": "Solo piano, luego entran cuerdas", "lineas": ["| [F#m] | [E/G#] | [A] | [A/C#] | [Bm7] |"] },
+        { "nombre": "Puente", "nota": "Entra banda; 2a vez aumentar intensidad", "lineas": [
+          "[F#m]Y yo sé [E/G#]quién va",
+          "[A]Conmigo [A/C#]va por [Bm7]mí",
+          "Y [F#m]quién a mis [E/G#]ene[A]migos",
+          "[A/C#]Hace [Bm7]huir"
+        ] },
+        { "nombre": "Vamp", "lineas": ["| [Bm7] | [Bm7] |"] }
+      ]
+    },
+    {
+      "id": "te-bendecire",
+      "titulo": "Te Bendeciré",
+      "artista": "Seth Condrey / North Point Worship",
+      "tono": "A",
+      "bpm": 90,
+      "compas": "4/4",
+      "servicios": ["viernes-noche"],
+      "youtube": "https://www.youtube.com/watch?v=eVPdsKdG86k",
+      "fuente": "VIERNES NOCHE/Te Bendecire-Seth Condrey.pdf",
+      "orden": "I · V1 · Pr · C · It · V2 · Pr · C · It · P x2 · C x2 · O",
+      "secciones": [
+        { "nombre": "Intro", "nota": "Todos entran, línea de guitarra eléctrica", "lineas": ["| [D] [A] | [E] | [D] [A] | [E] |"] },
+        { "nombre": "Verso 1", "nota": "Baja intensidad, bajo y tarola con ritmo", "lineas": [
+          "[A]Vine a adorar",
+          "Al Dios todopoderoso",
+          "[D]Vine a cantar una canción de alegría",
+          "[F#m7]Y exaltar al Rey",
+          "[D]Exaltar al [A]Rey de gloria",
+          "[A]Responderé a su amor y misericordia",
+          "[D]Responderé a lo que ha hecho en mí",
+          "[F#m7]Y exaltar al Rey",
+          "[D]Exaltar al [A]Rey de gloria"
+        ] },
+        { "nombre": "Pre-coro", "nota": "Crece en el último compás", "lineas": [
+          "En [D]este momento, en este [E]lugar",
+          "Hoy [F#m7]y por siempre glori[E]ficar"
+        ] },
+        { "nombre": "Coro", "nota": "Todos entran", "lineas": [
+          "[D]Santo, [A]santo, [E]pode[F#m7]roso",
+          "La [D]tierra entera [A]te exal[E]tará",
+          "[D]Santo, [A]santo, [E]Dios de [F#m7]gloria",
+          "[D]Reinas tú en [A]todo mi [E]ser",
+          "Te bendeciré"
+        ] },
+        { "nombre": "Interludio", "nota": "Línea de guitarra eléctrica", "lineas": ["| [D] [A] | [E] | [D] [A] | [E] |"] },
+        { "nombre": "Verso 2", "nota": "Hi-hat cerrado con ritmo", "lineas": [
+          "[A]Con gratitud entro en la presencia",
+          "[D]De un Dios tan fiel",
+          "El Padre de un amor eterno",
+          "[F#m7]Y exaltar al Rey",
+          "[D]Exaltar al [A]Rey de gloria"
+        ] },
+        { "nombre": "Puente", "nota": "1a vez baja intensidad; 2a vez agrega banda poco a poco", "lineas": [
+          "[D]Eres digno, eres [E]dig[F#m7]no, eres",
+          "[D]Digno, te ado[E]raré [Bm7]",
+          "Eres [D]santo, tú eres [E]san[F#m7]to",
+          "Oh mi [D]Dios, te bende[E]ciré [Bm7]"
+        ] },
+        { "nombre": "Outro", "lineas": ["| [D] [A] | [E] | [D] [A] | [E] |", "| [D] [A] | [E] | [D] [A] | [E] |"] }
+      ]
+    },
+    {
+      "id": "quien-mas",
+      "titulo": "Quién Más",
+      "artista": "Para Su Gloria",
+      "tono": "F",
+      "bpm": 82,
+      "compas": "4/4",
+      "servicios": ["viernes-noche"],
+      "youtube": "https://www.youtube.com/watch?v=36yc-zBN1Eg",
+      "fuente": "VIERNES NOCHE/Quien Mas PSG Acordes.pdf",
+      "orden": "Intro · V1A · V1B · Coro · V2A · V2B · Coro · Instrumental · Coro · Coro · Final",
+      "secciones": [
+        { "nombre": "Intro", "lineas": ["| - - - [F/A] ||: [Bb] - - [F] | [C] - - [F/A] | [Bb] - - [Dm] | [C] - - [F/A] :||"] },
+        { "nombre": "Verso 1A", "lineas": [
+          "[Bb]¿Quién más puede crear galaxias con su voz",
+          "[F/A]Y frente a Él los reyes nada son?",
+          "[Bb]¿Quién más dirige el cielo y sus ejércitos?",
+          "[F/A]¿Quién más que el [Gm]Santo [F/A]Dios?"
+        ] },
+        { "nombre": "Verso 1B", "lineas": [
+          "[Bb]¿Quién más rodeado está de gloria y majestad",
+          "[F/A]Y su esplendor refulge más que el sol?",
+          "[Bb]¿Quién más es fuente de belleza sin igual?",
+          "[F/A]¿Quién más que el [C]Santo [Dm]Dios?"
+        ] },
+        { "nombre": "Coro", "lineas": [
+          "[F/A]Ninguno hay sobre [Bb]Él, nin[C]guno como [Dm]Él",
+          "[C/E]El prin[F]cipio, el [Dm]fi[C]nal",
+          "[F/A]Su trono eterno [Bb]es, in[C]menso es su po[Dm]der",
+          "[C/E]Infi[F]nito, In[Dm]mor[C]tal"
+        ] },
+        { "nombre": "Verso 2A", "lineas": [
+          "[Bb]¿Quién más conoce y pesa cada corazón",
+          "[F/A]Y el mundo juzgará con rectitud?",
+          "[Bb]¿Quién más es infalible y lleno de verdad?",
+          "[F/A]¿Quién más que el [Gm]Santo [F/A]Dios?"
+        ] },
+        { "nombre": "Verso 2B", "lineas": [
+          "[Bb]¿Quién más quiso entregarse por el pecador",
+          "[F/A]Y por amor pagó su redención?",
+          "[Bb]¿Quién más perdona para siempre nuestro error?",
+          "[F/A]¿Quién más que el [C]Santo [Dm]Dios?"
+        ] },
+        { "nombre": "Instrumental", "lineas": ["||: [Bb] | [Dm] | [F] | [C] :||"] },
+        { "nombre": "Coro (variación)", "lineas": [
+          "[Bb]Ninguno hay sobre Él, ninguno como [Dm]Él",
+          "[F]El principio, el [C]final",
+          "[F/A]Su trono eterno [Bb]es, in[C]menso es su po[Dm]der",
+          "[C/E]Infi[F]nito, In[Dm]mor[C]tal"
+        ] },
+        { "nombre": "Coro (rearmonizado)", "lineas": [
+          "[Bb]Ninguno hay sobre [Gm]Él, nin[Am]guno como [Dm]Él",
+          "[C/E]El prin[F]cipio, el [Dm]fi[C]nal",
+          "[F/A]Su trono eterno [Gm]es, in[Am]menso es su po[Dm]der",
+          "[C]Infi[Bb]nito, In[Dm]mor[C]tal"
+        ] },
+        { "nombre": "Final", "lineas": ["- - [F/A]¿Quién más que el Santo [Bb]Dios?"] }
+      ]
+    },
+    {
+      "id": "el-gran-yo-soy",
+      "titulo": "El Gran Yo Soy",
+      "artista": "Omar Rodríguez",
+      "tono": "D",
+      "bpm": 78,
+      "compas": "4/4",
+      "servicios": ["viernes-noche"],
+      "youtube": "https://www.youtube.com/watch?v=73uj4t9htQE",
+      "fuente": "VIERNES NOCHE/El Gran Yo Soy Omar Rodriguez.pdf",
+      "orden": "I · V · C · Vp · V · C · Rp · Vp · P · Rf · C · Rp · P · Rf · C · Rp · F",
+      "secciones": [
+        { "nombre": "Intro", "nota": "Piano, loop y pad", "lineas": ["| [D] | [Em] | [A] |", "| [D] | [Em] | [A] |"] },
+        { "nombre": "Verso", "nota": "1a vez toda la banda, dinámicas medias", "lineas": [
+          "[D]Me quiero acer[Em7]car",
+          "[A]A tu lado es[D]tar",
+          "Que el cielo sea [Em7]real",
+          "[A]Y la muerte ne[Bm]gar",
+          "Quiero oír las [Em7]voces",
+          "[A]De ángeles [D]hoy",
+          "Cantando u[Em7]nidos"
+        ] },
+        { "nombre": "Coro", "lineas": [
+          "[A]Aleluya, [Bm7]santo, [G2]santo",
+          "Pode[D]roso el Gran Yo [A]Soy",
+          "Al que es [Bm7]digno, incom[G2]parable",
+          "Pode[D]roso el Gran Yo [A]Soy [Bm7] [G]"
+        ] },
+        { "nombre": "Vamp", "nota": "Espacio de 1 compás, sostener acorde anterior", "lineas": ["| % |"] },
+        { "nombre": "Verso 2", "lineas": [
+          "[D]Me quiero acer[Em7]car",
+          "[A]A tu lado es[D]tar",
+          "El mundo a[Em7]mar",
+          "[A]Y lo oscuro o[Bm]diar",
+          "El valle de [Em7]huesos",
+          "[A]He de revi[D]vir",
+          "Cantando u[Em7]nidos"
+        ] },
+        { "nombre": "Repetir", "lineas": ["El [G]Gran Yo [A]Soy [Bm7] [G]"] },
+        { "nombre": "Puente", "nota": "Bajar intensidad; subir en compás 7. 2a vez ritmo con toms", "lineas": [
+          "[Bm7]Tiembla ante Ti la tierra",
+          "Demonios huyen ya",
+          "[Gsus2]Al mencionar tu nombre",
+          "Rey de majestad",
+          "[D]No hay poder infernal",
+          "Que pueda resistir",
+          "[F#m7]Ante el poder",
+          "[A]Y la presencia del"
+        ] },
+        { "nombre": "Refrán", "nota": "Ritmo completo / solo batería con toms / toda la banda", "lineas": [
+          "Gran Yo [Bm7]Soy",
+          "Gran Yo [G]Soy",
+          "Gran Yo [D]Soy [A]"
+        ] },
+        { "nombre": "Final", "lineas": ["| [G] |"] }
+      ]
+    },
+    {
+      "id": "santo-por-siempre",
+      "titulo": "Santo Por Siempre",
+      "artista": "Adoración La IBI (Holy Forever – Chris Tomlin)",
+      "tono": "G",
+      "bpm": 70,
+      "compas": "4/4",
+      "servicios": ["viernes-noche"],
+      "youtube": "https://www.youtube.com/watch?v=1CxEg0H6Q-4",
+      "fuente": "VIERNES NOCHE/Santo Por Siempre-Adoracion La IBI.pdf",
+      "orden": "I · V1 · V2 · Pr · C1 · V3 · V4 · Rf · C1 · C2 · Pr · C1 · C2 · Rp · F",
+      "secciones": [
+        { "nombre": "Intro", "nota": "Línea de piano y guitarra eléctrica; cuerdas y pad suave", "lineas": ["| [C2] | [D] | [G/B] | [Em7] [D] |"] },
+        { "nombre": "Verso 1", "lineas": [
+          "[G]Mil generaciones",
+          "Se [C]postran a ado[G2]rarle",
+          "Le [Em7]cantan al cor[D6sus4]dero",
+          "Que [C2]venció"
+        ] },
+        { "nombre": "Verso 2", "lineas": [
+          "Los [G]que nos precedieron",
+          "Y [C]los que en Él cree[G2]rán",
+          "Le [Em7]cantarán a a[Dadd4]quel",
+          "Que [C2]ya venció"
+        ] },
+        { "nombre": "Pre-coro", "nota": "Entra bajo y ritmo de tom, suave", "lineas": [
+          "Tu [C]nombre es más [Em]alto",
+          "Tu [D]nombre es más grande",
+          "Tu [Em]nombre sobre [D]todo [C]es",
+          "Sean [C]tronos, do[Em]minios",
+          "Po[D]deres, potestades",
+          "Tu [Em]nombre sobre [D]todo [Am]es"
+        ] },
+        { "nombre": "Coro 1", "nota": "Ritmo completo", "lineas": [
+          "Claman ángeles [C]san[Em]-[D]to",
+          "Clama la crea[G/B]ción, [Em]santo",
+          "Exaltado [Am]Dios, [D]santo",
+          "Santo por [G]siem[Gsus4]pre [G]"
+        ] },
+        { "nombre": "Verso 3", "nota": "Toda la banda, ritmo con toms", "lineas": [
+          "[G]Si te ha perdonado",
+          "Y [C2]tienes salva[G2]ción",
+          "[Em7]Cántale al [D]cordero",
+          "Que [C2]venció"
+        ] },
+        { "nombre": "Verso 4", "lineas": [
+          "[G]Si te ha libertado",
+          "Su [C]nombre ha puesto en [G2]ti",
+          "[Em7]Cántale al [D]cordero",
+          "Que [C2]venció"
+        ] },
+        { "nombre": "Refrán", "nota": "Crece en el último compás", "lineas": ["[Em]Cantaremos [D]siempre, a[Am]mén"] },
+        { "nombre": "Coro 2", "lineas": [
+          "Canta el pueblo al [C]Rey, [Em]san[D]to",
+          "Soberano es [G/B]Él, [Em]santo",
+          "Y por siempre [Am]es [D]santo",
+          "Santo por [G]siem[Gsus4]pre [G]"
+        ] },
+        { "nombre": "Repetir", "lineas": [
+          "Y por siempre [Am]es",
+          "[D]San[D6sus4]to, santo",
+          "Por [G]siem[Am]pre"
+        ] },
+        { "nombre": "Final", "lineas": ["| [G] |"] }
+      ]
+    },
+    {
+      "id": "por-siempre-te-alabare-vencio",
+      "titulo": "Por Siempre Te Alabaré / Venció",
+      "artista": "Ingrid Rosario – Lakewood",
+      "tono": "E",
+      "bpm": 128,
+      "compas": "4/4",
+      "servicios": ["sabado-manana"],
+      "youtube": "https://www.youtube.com/watch?v=Kr_XTeoN1T4",
+      "fuente": "SABADO MAÑANA/Por Siempre te Alabare & Vencio - Lakewood.pdf",
+      "orden": "Intro · Estrofa 1 · Pre-coro · Coro · Instrumental · Estrofa 2 · Pre-coro · Coro x2 · Instrumental · Puente · Intro Venció · Coro Venció · Estrofa Venció · Coro Venció · Por siempre: Puente · Coro x1 · Instrumental final",
+      "secciones": [
+        { "nombre": "Intro", "lineas": ["| [C#m] | [E] | [B] | [A] |"] },
+        { "nombre": "Estrofa 1", "lineas": [
+          "[C#m]Eres Dios, [E]te le[B]vantamos [A]hoy, [C#m]cantaremos, [E]ala[B]bare[A]mos",
+          "[C#m]Y jamás, [E]nada [B]nos de[A]tendrá, [C#m]eres digno, [E]de [B]toda [A]gloria"
+        ] },
+        { "nombre": "Pre-coro", "lineas": [
+          "Oh, no hay como tú, Dios, [A]reinas por siempre, sobre [B]todo, [C#m]Señor, nadie como tú, [A]nadie como tú"
+        ] },
+        { "nombre": "Coro", "lineas": [
+          "[A]A ti, por siempre te [B]ala[C#m]baré, [A]día y noche [B]gloria [C#m]yo te da[E/G#]ré, por [A]siempre te [B]ala[C#m]baré"
+        ] },
+        { "nombre": "Instrumental", "nota": "x2", "lineas": ["| [A] | [E/G#] | [A] | [B] | [C#m] | [B] | [C#m] | ([E] - [F#m] - [G#m]) |"] },
+        { "nombre": "Estrofa 2", "lineas": [
+          "[C#m]Amor sin [E]fin, [B]luz antes [A]que el sol, [C#m]tu gloria [E]es [B]eterna, [A]sin parar, no [E]terminará, la creación hoy [A]te canta"
+        ] },
+        { "nombre": "Puente", "lineas": [
+          "Te le[A]vantamos Dios, te damos nuestro a-a-[C#m]amor, por todo lo que [A]haces Dios, la gloria te [C#m]daré",
+          "Te le[Emaj7/A]vantamos Dios, te [B]damos nuestro a-a-[C#m]amor, por todo lo que [Emaj7/A]haces Dios, la [B]gloria te [C#m]daré"
+        ] },
+        { "nombre": "Intro Venció", "nota": "x4", "lineas": ["| [A] | [B] | [C#m7] | [F#7] |"] },
+        { "nombre": "Coro Venció", "nota": "En círculo armónico", "lineas": [
+          "[A]Venció, Cristo [B]venció, venció al [C#m7]diablo en la cruz, [F#7]",
+          "[A]Venció, Cristo [B]venció, venció a [C#m7]toda potestad [F#7]"
+        ] },
+        { "nombre": "Estrofa Venció", "lineas": [
+          "[C#m]Él es Jesús, [F#]Hijo de Dios, y en Él nadie se puede per[G#m7]der",
+          "Él [C#m7]dijo que [D#m7]Él es la [E]luz, es el [F#7]Camino, la [A]Vida y la [G#m7]Verdad"
+        ] },
+        { "nombre": "Instrumental final", "lineas": ["| [A] | [E/G#] | [A] | [B] | [C#m] | [B] | ([E] - [F#m] - [G#m]) | [C#m] |"] }
+      ]
+    },
+    {
+      "id": "adios-al-ayer",
+      "titulo": "Adiós al Ayer",
+      "artista": "Elevation Español & Elevation Rhythm",
+      "tono": "Ab",
+      "bpm": null,
+      "compas": "4/4",
+      "servicios": ["sabado-manana"],
+      "youtube": "https://www.youtube.com/watch?v=CQb8HhAn1LU",
+      "fuente": "SABADO MAÑANA/A dios al Ayer.pdf",
+      "orden": "I · V1 · V1 · It · It · C · V1 · V2 · C · C · Vp · P1 x4 · C · C · R1 · R1 · R2 · It x4 · P2 · P2",
+      "secciones": [
+        { "nombre": "Intro", "nota": "Guitarra y bombo", "lineas": ["| [Ab] | [Ab5] | [Ab] | [Absus4] |"] },
+        { "nombre": "Verso 1", "lineas": [
+          "[Ab]Adiós al ayer",
+          "Hoy vivo en un nuevo a[Absus4]manecer",
+          "No hay razón [Ab]para quedarme",
+          "En el pasado",
+          "[Db5]Gloria a Dios he nacido [Dbsus2]otra vez"
+        ] },
+        { "nombre": "Interludio", "nota": "Entra bajo y piano, se mantiene motivo", "lineas": ["| [Ab] | [Ab5] | [Absus4] |"] },
+        { "nombre": "Coro", "nota": "Acentos a síncopa. 1a parte: sale bombo; 2a parte: subir intensidad", "lineas": [
+          "[Db2]Otra vez y [Ebadd4]otra vez",
+          "[Fm7]Y otra vez y otra vez",
+          "[Db2]Tú me resca[Ebadd4]taste",
+          "[Fm7]Cuando te fallé",
+          "[Db2]Venciste la [Ebadd4]muerte",
+          "[Fm7]No tiene poder",
+          "[Bbm7]Y ahora sobre esa tumba",
+          "[Eb]Yo danzaré"
+        ] },
+        { "nombre": "Verso 2", "lineas": [
+          "[Ab]Adiós al ayer",
+          "Hoy vivo [Dbmaj9]en un nuevo amanecer",
+          "No hay razón [Ab/C]para quedarme",
+          "En el pasado",
+          "[Db]Gloria a Dios he nacido otra vez"
+        ] },
+        { "nombre": "Vamp", "nota": "2 compases", "lineas": ["| [Ab] | [Ab] |"] },
+        { "nombre": "Puente 1", "nota": "Acentos de banda → bombo en negras → toms, aumentar dinámicas → ritmo a síncopa", "lineas": [
+          "[Ab]He [Bbm7]decidido",
+          "[Ab]Seguir [Bbm7]a Cristo",
+          "[Ab]Mis [Bbm7]ojos puestos",
+          "[Fm7]En la [Eb]cruz",
+          "[Db]Atrás no vuelvo"
+        ] },
+        { "nombre": "Refrán 1", "nota": "Bombo en negras; 2a vez acentos en corcheas, subir intensidad", "lineas": [
+          "[Ab]Atrás no vuelvo",
+          "[Absus4]Atrás no vuelvo",
+          "[Ab]Mis ojos puestos [Fm7]en la [Eb]cruz",
+          "[Db]Atrás no vuelvo"
+        ] },
+        { "nombre": "Refrán 2", "lineas": [
+          "| [Db2] | [Fm7] | [Eb/G] | [Ab] |",
+          "[Db2]Gloria a [Ebadd4]Dios",
+          "He [Fm7]nacido [Bbm]otr[Ab]a [Db2]vez",
+          "[Bbm7]Gloria a Dios he nacido [Eb]otra vez"
+        ] },
+        { "nombre": "Interludio 2", "nota": "Eléctrica y bombo; luego entra bajo, ritmo de toms", "lineas": ["| [Ab5] | [Db5] | [Dbsus2] |", "| [Ab5] | [Ab5] | [Absus4] | [Ab5] |"] },
+        { "nombre": "Puente 2", "nota": "Toda la banda, aumentar dinámicas", "lineas": [
+          "[Ab]Sobre esa tumba yo danzaré",
+          "[Bbm7]Sobre esa tumba yo danzaré",
+          "[Ab/C]Sobre esa tumba yo danzaré",
+          "[Db]Sobre esa tumba yo danzaré",
+          "[Fm7]Gloria a [Eb]Dios he na[Db]cido otra vez"
+        ] }
+      ]
+    },
+    {
+      "id": "lo-haras-otra-vez",
+      "titulo": "Lo Harás Otra Vez",
+      "artista": "Gateway Worship Español ft. Elevation Español",
+      "tono": "A",
+      "tonoHojaOriginal": "Bb",
+      "tonoVerificado": "La escala de A explica mejor el audio (+4.3%)",
+      "bpm": 86,
+      "compas": "4/4",
+      "servicios": ["sabado-manana"],
+      "youtube": "https://www.youtube.com/watch?v=IFCZJ4ruUkM",
+      "fuente": "SABADO MAÑANA/Lo Haras Otra Vez.pdf",
+      "orden": "Intro · V1 · C · It1 · V2 · C · It2 · Ins · Puente · C",
+      "secciones": [
+        { "nombre": "Intro", "lineas": ["| [Dmaj7] | [A/C#] |"] },
+        { "nombre": "Verso 1", "lineas": [
+          "[Dmaj7]Muros rodeando estoy,",
+          "[A/C#]Pensé que caerían hoy,",
+          "[D6]Mas nunca me has fallado [A]Dios.",
+          "[Dmaj7]La espera terminará,",
+          "[A/C#]Sé que has vencido ya,",
+          "[D6]Nunca me has fallado [A]Dios."
+        ] },
+        { "nombre": "Coro", "lineas": [
+          "[D]En Ti confia[E/G#]ré,",
+          "Tu promesa sigue en [A]pie,",
+          "[D]Tú eres fiel.",
+          "[D/B]Confiado andaré,",
+          "En tus manos esta[A]ré,",
+          "[D]Siempre has sido [A/C#]fiel."
+        ] },
+        { "nombre": "Interludio 1", "lineas": ["| [Dmaj7] | [A/C#] |"] },
+        { "nombre": "Verso 2", "lineas": [
+          "[Dmaj7]La noche acabará,",
+          "[A/C#]Tu Palabra se cumplirá,",
+          "[D6]Mi corazón te alaba[A]rá.",
+          "[Dmaj7]Cristo, mi Salvador,",
+          "[A/C#]Cúbreme con tu amor,",
+          "[D6]Mi corazón te alaba[A]rá."
+        ] },
+        { "nombre": "Interludio 2", "lineas": ["| [Dmaj7] | [A/C#] | [Dmaj7] |"] },
+        { "nombre": "Instrumental", "lineas": ["| [Dmaj7] | [A/C#] | [Dmaj7] | [A/C#] |"] },
+        { "nombre": "Puente", "lineas": [
+          "Yo sé que tú [D]mueves mon[E/G#]tañas,",
+          "[D]Yo creo en ti, [E/G#]sé que lo ha[A]rás otra vez.",
+          "[D]Abriste el mar en el de[E/G#]sierto,",
+          "[D]Yo creo en ti, [E/G#]sé que lo ha[A]rás otra [A/C#]vez."
+        ] }
+      ]
+    },
+    {
+      "id": "digno",
+      "titulo": "Digno",
+      "artista": "Elevation Worship (Worthy)",
+      "tono": "Eb",
+      "bpm": null,
+      "compas": "4/4",
+      "servicios": ["sabado-manana"],
+      "youtube": "https://www.youtube.com/watch?v=rx_alw9-jTs",
+      "fuente": "SABADO MAÑANA/Digno Elevetion Worship.pdf",
+      "orden": "Intro · V1 · Vp · Coro · It · V2 · Coro · Coro · In · Puente 6x · In · In · Coro · Coro · Final",
+      "secciones": [
+        { "nombre": "Intro", "nota": "Piano y pad", "lineas": ["| [Cm7] | [Eb] | [Ab] | [Bb] |", "| [Cm7] | [Eb] | [Ab] | [Bb] |"] },
+        { "nombre": "Verso 1", "lineas": [
+          "[Eb]Cargaste Tú mi [Bb]cruz",
+          "[Eb/G]Mi libertad",
+          "[Ab]Con tu vida compras[Bb]te",
+          "[Eb]Y ahora tuyo [Bb]soy",
+          "[Eb/G]Proclamaré",
+          "Tu [Ab]bondad para [Eb/Bb]siem[Bb]pre"
+        ] },
+        { "nombre": "Vamp", "nota": "Sostener compás", "lineas": ["| [Bb] |"] },
+        { "nombre": "Coro", "lineas": [
+          "Digno de ala[Ab]bar, [Cm]Cris[Bb]to",
+          "[Eb/G]Nombre sin igual",
+          "Digno de ala[Cm7]bar",
+          "Digno de ala[Ab]bar, [Cm]Cris[Bb]to",
+          "[Eb/G]Nombre sin igual",
+          "Eres digno de ala[Cm7]bar [Bb]"
+        ] },
+        { "nombre": "Interludio", "nota": "Toda la banda, guitarra eléctrica tocando melodía", "lineas": ["| [Cm7] | [Eb] | [Ab] | [Bb] |", "| [Cm7] | [Eb] | [Ab] | [Bb] |"] },
+        { "nombre": "Verso 2", "nota": "Guitarra", "lineas": [
+          "[Eb]Vergüenza huye [Bbsus4]hoy [Bb]",
+          "[Eb/G]Rendido estoy",
+          "[Ab]Ante tu amor innega[Bb]ble",
+          "[Eb]Tu gracia eterna [Bbsus4]es [Bb]",
+          "[Eb/G]Proclamaré",
+          "Tu [Ab]bondad para [Eb]siem[Bb]pre"
+        ] },
+        { "nombre": "Instrumental", "nota": "Bajar la intensidad", "lineas": ["| [Ab] | [Fm7] | [Cm7] | [Bb] | [Eb/G] |"] },
+        { "nombre": "Puente", "nota": "6x", "lineas": [
+          "Sé exal[Ab]tado hoy en los cielos",
+          "[Fm7]Ven y llena este lugar",
+          "[Cm7]Eres digno de alabar",
+          "No hay [Bb]otro nombre i[Eb/G]gual"
+        ] },
+        { "nombre": "Instrumental 2", "nota": "Toda la banda, ritmo completo", "lineas": ["| [Fm7] | [Cm7] | [Eb] | [Bb] | [Eb/G] |"] },
+        { "nombre": "Final", "lineas": ["| [Ab] |"] }
+      ]
+    }
+  ]
+}
+

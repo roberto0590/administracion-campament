@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscripción · Campamento 2026</title>
+  <style>
+    :root {
+      --navy:#0f2557; --blue:#1d4ed8; --blue-light:#eff6ff; --blue-mid:#bfdbfe;
+      --gold:#d97706; --gold-light:#fffbeb; --bg:#f1f5f9; --surface:#ffffff;
+      --border:#e2e8f0; --border-dark:#cbd5e1; --muted:#64748b; --text:#0f172a;
+      --ok:#16a34a; --ok-bg:#f0fdf4; --err:#dc2626; --err-bg:#fef2f2;
+      --warn:#92400e; --warn-bg:#fffbeb;
+      --radius:10px; --radius-lg:16px;
+      --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+      --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+      --shadow-lg:0 10px 15px rgba(0,0,0,.1),0 4px 6px rgba(0,0,0,.05);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+    /* ── Topbar ── */
+    .topbar{display:flex;align-items:center;gap:12px;padding:0 24px;height:56px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.25);flex-shrink:0}
+    .topbar-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:.3px}
+    .topbar-brand svg{opacity:.9}
+    .topbar-divider{width:1px;height:28px;background:rgba(255,255,255,.2);margin:0 4px}
+    .topbar-tag{font-size:12px;color:rgba(255,255,255,.7);font-weight:500}
+    .topbar-spacer{flex:1}
+    @media(max-width:480px){
+      .topbar{padding:0 12px;gap:8px}
+      .topbar-brand{font-size:13px}
+      .topbar-divider,.topbar-tag{display:none}
+    }
+    /* ── Buttons ── */
+    .btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:var(--radius);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;text-decoration:none;font-family:inherit}
+    .btn svg{flex-shrink:0}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:#1e40af}
+    .btn-primary:disabled{opacity:.6;cursor:not-allowed}
+    .btn-secondary{background:#fff;color:var(--navy);border:1.5px solid var(--border-dark)}
+    .btn-secondary:hover{background:#f8fafc;border-color:var(--blue)}
+    .btn-ghost-white{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+    .btn-ghost-white:hover{background:rgba(255,255,255,.2)}
+    .btn-success{background:var(--ok);color:#fff}
+    .btn-block{width:100%;justify-content:center}
+    /* ── Layout ── */
+    .page-body{flex:1;padding:28px 20px 48px}
+    .shell{width:min(1040px,100%);margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+    @media(max-width:860px){.shell{grid-template-columns:1fr}}
+    @media(max-width:480px){.page-body{padding:16px 12px 32px}}
+    /* ── Cards ── */
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+    .card:last-child{margin-bottom:0}
+    .card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);background:#fafafa}
+    .card-title{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+    .card-title svg{color:var(--blue)}
+    .card-body{padding:20px}
+    /* ── Forms ── */
+    .form-group{margin-bottom:12px}
+    .form-label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:5px}
+    .form-control{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font:inherit;font-size:13px;color:var(--text);background:#fff;transition:border .15s}
+    .form-control:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.1)}
+    select.form-control{cursor:pointer}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+    @media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+    .span2{grid-column:span 2}
+    @media(max-width:560px){.span2{grid-column:span 1}}
+    /* ── Status bar ── */
+    .status-bar{min-height:24px;font-size:12px;font-weight:600;padding:0 2px;margin-top:8px}
+    .status-bar.ok{color:var(--ok)}.status-bar.err{color:var(--err)}
+    /* ── Hint / Info ── */
+    .hint{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:12px;padding:8px 12px;background:var(--blue-light);border-radius:var(--radius);border-left:3px solid var(--blue-mid)}
+    /* ── Section label ── */
+    .section-label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:16px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+    .section-label svg{color:var(--blue)}
+    /* ── Badges ── */
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.2px}
+    .badge-pendiente{background:#fef3c7;color:#92400e}
+    .badge-confirmado{background:#dcfce7;color:#15803d}
+    /* ── Info panel (sidebar) ── */
+    .info-card{background:var(--navy);color:#fff;border-radius:var(--radius-lg);padding:28px 24px;box-shadow:var(--shadow-lg)}
+    .info-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;color:rgba(255,255,255,.9)}
+    .info-title{font-size:20px;font-weight:800;line-height:1.25;margin-bottom:10px}
+    .info-title span{color:#93c5fd}
+    .info-desc{color:rgba(255,255,255,.7);font-size:13px;line-height:1.65;margin-bottom:20px}
+    .info-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+    .info-list li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:rgba(255,255,255,.85);line-height:1.5}
+    .info-list li svg{flex-shrink:0;margin-top:2px;color:#93c5fd}
+    .info-notice{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:12px 14px;font-size:12px;color:rgba(255,255,255,.8);line-height:1.6}
+    .info-notice strong{color:#fff}
+    .info-footer{border-top:1px solid rgba(255,255,255,.12);padding-top:14px;margin-top:20px;font-size:12px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .info-footer a{color:#93c5fd;text-decoration:none;font-weight:600}
+    .info-footer a:hover{text-decoration:underline}
+    /* ── Success card ── */
+    .success-card{display:none;background:var(--ok-bg);border:1.5px solid #86efac;border-radius:var(--radius-lg);padding:28px 24px;text-align:center}
+    .success-card.visible{display:block}
+    .success-icon{width:56px;height:56px;background:var(--ok);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+    .success-icon svg{color:#fff}
+    .success-title{font-size:18px;font-weight:800;color:var(--ok);margin-bottom:8px}
+    .success-sub{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+    .success-detail{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:left;font-size:13px;margin-bottom:16px}
+    .success-detail .sd-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)}
+    .success-detail .sd-row:last-child{border-bottom:none;font-weight:700;color:var(--navy)}
+    .info-phone{color:#93c5fd;font-weight:700;text-decoration:none;white-space:nowrap}
+    .info-phone:hover{text-decoration:underline}
+    /* ── Nota destacada (alojamiento) ── */
+    .notice-highlight{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1.5px solid #fcd34d;border-left:5px solid var(--gold);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:16px;box-shadow:var(--shadow);color:var(--warn);font-size:13.5px;line-height:1.6}
+    .notice-highlight svg{flex-shrink:0;color:var(--gold);margin-top:2px}
+    .notice-highlight strong{color:#78350f}
+    /* ── Checkbox ── */
+    .check-field{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--radius);background:#fafafa;cursor:pointer}
+    .check-field input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);cursor:pointer;flex-shrink:0}
+    .check-field span{font-size:13px;font-weight:600;color:var(--text)}
+    /* ── Divider ── */
+    .divider{border:none;border-top:1px solid var(--border);margin:14px 0}
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ TOPBAR ═══════════════ -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Campamento 2026
+  </div>
+  <div class="topbar-divider"></div>
+  <span class="topbar-tag">Formulario de Inscripción</span>
+  <div class="topbar-spacer"></div>
+  <a class="btn btn-ghost-white" style="font-size:12px;padding:6px 12px;margin-right:6px" href="campamento-musicos.html">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    Músicos
+  </a>
+  <a class="btn btn-ghost-white" style="font-size:12px;padding:6px 12px" href="campamento-login.html">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+    Área administrativa
+  </a>
+</header>
+
+<!-- ═══════════════ BODY ═══════════════ -->
+<div class="page-body">
+  <div class="shell">
+
+    <!-- ── Panel de información (sidebar) ── -->
+    <div>
+      <div class="info-card">
+        <div class="info-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          2026
+        </div>
+        <h2 class="info-title">Inscripción al<br><span>Campamento 2026</span></h2>
+        <p class="info-desc">
+          Completa el formulario con tus datos. Tu inscripción quedará registrada y
+          recibirás confirmación por parte del equipo organizador.
+        </p>
+        <ul class="info-list">
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            El equipo confirmará tu inscripción
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>
+              Puedes contactarnos para cualquier consulta:<br>
+              <a class="info-phone" href="tel:+50376075221">7607-5221</a> ·
+              <a class="info-phone" href="tel:+50374704718">7470-4718</a>
+            </span>
+          </li>
+        </ul>
+        <div class="info-notice">
+          <strong>Importante:</strong> Tu inscripción quedará en estado
+          <span class="badge badge-pendiente">Pendiente</span> hasta ser revisada y confirmada
+          por el equipo organizador del campamento.
+        </div>
+        <div class="info-footer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          ¿Eres del equipo organizador?
+          <a href="campamento-login.html">Ingresa aquí →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Formulario de inscripción ── -->
+    <div>
+
+      <!-- Mensaje de éxito (oculto hasta envío) -->
+      <div class="success-card" id="successCard">
+        <div class="success-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="success-title">¡Inscripción enviada correctamente!</div>
+        <p class="success-sub">Tu solicitud ha sido recibida. El equipo organizador revisará tu información y te confirmará la participación.</p>
+        <div class="success-detail" id="successDetail"></div>
+        <button class="btn btn-secondary btn-block" onclick="window.location.reload()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Registrar otro participante
+        </button>
+      </div>
+
+      <!-- Formulario principal -->
+      <div id="formCard">
+        <!-- Nota de alojamiento -->
+        <div class="notice-highlight">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <strong>Nota importante sobre el alojamiento:</strong>
+            las cabañas serán distribuidas entre las señoritas; los jóvenes se distribuirán en tiendas de acampar.
+            Así que, si tienes tienda de acampar o puedes conseguir una, <strong>¡puedes llevarla!</strong>
+          </div>
+        </div>
+
+        <!-- Datos personales -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Datos personales
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group span2">
+                <label class="form-label">Nombre completo <span style="color:var(--err)">*</span></label>
+                <input class="form-control" id="fullName" placeholder="Nombres y apellidos completos" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Edad <span style="color:var(--err)">*</span></label>
+                <input class="form-control" id="age" type="number" min="1" max="99" placeholder="ej. 18" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Género <span style="color:var(--err)">*</span></label>
+                <select class="form-control" id="gender"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Teléfono <span style="color:var(--err)">*</span></label>
+                <input class="form-control" id="phone" placeholder="ej. 7000-0000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Correo electrónico</label>
+                <input class="form-control" id="email" type="email" placeholder="correo@ejemplo.com (opcional)" />
+              </div>
+              <div class="form-group span2">
+                <label class="form-label">Dirección <span style="color:var(--err)">*</span></label>
+                <input class="form-control" id="address" placeholder="Colonia / Municipio / Departamento" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Datos de iglesia -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              Iglesia y origen
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Iglesia <span style="color:var(--err)">*</span></label>
+                <select class="form-control" id="church"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Otra iglesia <span style="color:var(--muted);font-weight:400">(si seleccionó "Otra")</span></label>
+                <input class="form-control" id="otherChurchName" placeholder="Nombre de tu iglesia" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">¿Cómo supo del campamento? <span style="color:var(--err)">*</span></label>
+                <select class="form-control" id="discoverySource"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Otro origen <span style="color:var(--muted);font-weight:400">(si aplica)</span></label>
+                <input class="form-control" id="otherDiscoverySource" placeholder="Especifique cómo supo" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Talla de camisa <span style="color:var(--err)">*</span></label>
+                <select class="form-control" id="tShirtSize">
+                  <option value="">-- Selecciona una talla --</option>
+                </select>
+              </div>
+              <div class="form-group span2">
+                <label class="check-field" for="bringsTent">
+                  <input type="checkbox" id="bringsTent" />
+                  <span>¿Llevarás tienda de acampar?</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Información médica y emergencia -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Salud y contacto de emergencia
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="hint">
+              Esta información es de uso exclusivo del equipo organizador y se mantendrá confidencial.
+              Ayuda a garantizar tu bienestar durante el campamento.
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Alergias <span style="color:var(--muted);font-weight:400">(si aplica)</span></label>
+                <input class="form-control" id="allergies" placeholder="ej. Polen, mariscos, penicilina…" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Medicamentos recetados <span style="color:var(--muted);font-weight:400">(si aplica)</span></label>
+                <input class="form-control" id="medications" placeholder="ej. Insulina, inhalador…" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nombre del contacto de emergencia <span style="color:var(--err)">*</span></label>
+                <input class="form-control" id="emergencyContactName" placeholder="Nombre completo del familiar" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Teléfono de emergencia <span style="color:var(--err)">*</span></label>
+                <input class="form-control" id="emergencyContactPhone" placeholder="ej. 7000-0000" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enviar -->
+        <div class="card">
+          <div class="card-body">
+            <div id="submitStatus" class="status-bar" style="margin-bottom:10px"></div>
+            <button class="btn btn-primary btn-block" id="submitBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+              Enviar inscripción
+            </button>
+          </div>
+        </div>
+      </div><!-- /formCard -->
+
+    </div>
+  </div><!-- /shell -->
+</div><!-- /page-body -->
+
+<script src="campamento-inscripcion.js"></script>
+</body>
+</html>
+
